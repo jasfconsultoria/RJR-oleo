@@ -153,6 +153,9 @@ function App() {
         <Route path="/contrato-assinado/:id" element={<ContratoAssinadoPage />} />
         <Route path="/reset-password" element={<ResetPasswordScreen />} />
         
+        {/* Rota padrão de /app redireciona para login ou dashboard */}
+        <Route path="/app" element={!session ? <Navigate to="/app/login" replace /> : <Navigate to="/app/dashboard" replace />} />
+        
         {/* Rota de login */}
         <Route path="/app/login" element={!session ? <LoginScreen /> : <Navigate to="/app/dashboard" />} />
         <Route

@@ -148,7 +148,7 @@ const AppLayout = ({ children }) => {
   const handleLogout = async () => {
     const { error } = await signOut();
     if (!error) {
-      navigate('/');
+      navigate('/app/login');
     } else {
       console.error('Logout error:', error);
     }
