@@ -574,51 +574,37 @@ const ListaMovimentacoesFinanceiroPage = () => {
             <CardHeader>
               <CardTitle className="text-emerald-300">Comparação de Períodos</CardTitle>
               <CardDescription className="text-gray-400">
-                Visão horizontal de créditos, débitos e saldos do período anterior versus período atual
+                Comparativo horizontal de créditos, débitos e saldos
               </CardDescription>
             </CardHeader>
             <CardContent>
               <div className="overflow-x-auto">
                 <table className="w-full">
                   <thead>
+                    {/* Linha 1: Títulos dos períodos */}
+                    <tr className="border-b-2 border-white/30">
+                      <th colSpan={3} className="text-center py-3 px-4 font-semibold text-emerald-300">Período Anterior</th>
+                      <th colSpan={3} className="text-center py-3 px-4 font-semibold text-emerald-300">Período Selecionado</th>
+                    </tr>
+                    {/* Linha 2: Cabeçalhos das colunas */}
                     <tr className="border-b border-white/20">
-                      <th className="text-left py-3 px-4 font-semibold text-gray-300">Métrica</th>
-                      <th className="text-right py-3 px-4 font-semibold text-gray-300">Período Anterior</th>
-                      <th className="text-right py-3 px-4 font-semibold text-gray-300">Período Atual</th>
-                      <th className="text-right py-3 px-4 font-semibold text-gray-300">Variação</th>
+                      <th className="text-center py-3 px-4 font-semibold text-gray-300">Créditos</th>
+                      <th className="text-center py-3 px-4 font-semibold text-gray-300">Débitos</th>
+                      <th className="text-center py-3 px-4 font-semibold text-gray-300">Saldo Período</th>
+                      <th className="text-center py-3 px-4 font-semibold text-gray-300">Créditos</th>
+                      <th className="text-center py-3 px-4 font-semibold text-gray-300">Débitos</th>
+                      <th className="text-center py-3 px-4 font-semibold text-gray-300">Saldo Período</th>
                     </tr>
                   </thead>
                   <tbody>
-                    {/* Linha de Créditos */}
-                    <tr className="border-b border-white/10">
-                      <td className="py-3 px-4 font-medium">Créditos</td>
-                      <td className="text-right py-3 px-4 text-green-400">R$ {formatNumber(totalCreditoAnterior)}</td>
-                      <td className="text-right py-3 px-4 text-green-400">R$ {formatNumber(totalCredito)}</td>
-                      <td className={`text-right py-3 px-4 font-semibold ${totalCredito - totalCreditoAnterior >= 0 ? 'text-green-400' : 'text-red-400'}`}>
-                        {totalCredito - totalCreditoAnterior >= 0 ? '+' : ''} R$ {formatNumber(totalCredito - totalCreditoAnterior)}
-                      </td>
-                    </tr>
-                    {/* Linha de Débitos */}
-                    <tr className="border-b border-white/10">
-                      <td className="py-3 px-4 font-medium">Débitos</td>
-                      <td className="text-right py-3 px-4 text-red-400">R$ {formatNumber(totalDebitoAnterior)}</td>
-                      <td className="text-right py-3 px-4 text-red-400">R$ {formatNumber(totalDebito)}</td>
-                      <td className={`text-right py-3 px-4 font-semibold ${totalDebito - totalDebitoAnterior >= 0 ? 'text-red-400' : 'text-green-400'}`}>
-                        {totalDebito - totalDebitoAnterior >= 0 ? '+' : ''} R$ {formatNumber(totalDebito - totalDebitoAnterior)}
-                      </td>
-                    </tr>
-                    {/* Linha de Saldos */}
-                    <tr className="bg-white/5 font-bold">
-                      <td className="py-3 px-4">Saldo Período</td>
-                      <td className={`text-right py-3 px-4 font-semibold ${totalSaldoAnterior >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
-                        R$ {formatNumber(totalSaldoAnterior)}
-                      </td>
-                      <td className={`text-right py-3 px-4 font-semibold ${totalValorPeriodo >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
-                        R$ {formatNumber(totalValorPeriodo)}
-                      </td>
-                      <td className={`text-right py-3 px-4 font-bold ${totalValorPeriodo - totalSaldoAnterior >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
-                        {totalValorPeriodo - totalSaldoAnterior >= 0 ? '+' : ''} R$ {formatNumber(totalValorPeriodo - totalSaldoAnterior)}
-                      </td>
+                    {/* Linha 3: Valores */}
+                    <tr className="bg-white/5 font-semibold">
+                      <td className="text-center py-3 px-4 text-green-400">R$ {formatNumber(totalCreditoAnterior)}</td>
+                      <td className="text-center py-3 px-4 text-red-400">R$ {formatNumber(totalDebitoAnterior)}</td>
+                      <td className={`text-center py-3 px-4 font-bold ${totalSaldoAnterior >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>R$ {formatNumber(totalSaldoAnterior)}</td>
+                      <td className="text-center py-3 px-4 text-green-400">R$ {formatNumber(totalCredito)}</td>
+                      <td className="text-center py-3 px-4 text-red-400">R$ {formatNumber(totalDebito)}</td>
+                      <td className={`text-center py-3 px-4 font-bold ${totalValorPeriodo >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>R$ {formatNumber(totalValorPeriodo)}</td>
                     </tr>
                   </tbody>
                 </table>
