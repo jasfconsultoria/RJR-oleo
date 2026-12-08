@@ -38,7 +38,7 @@ const CentroCustoForm = ({ onSaveSuccess, isModal = false }) => {
     if (error) {
       toast({ title: 'Erro ao buscar centros de custo', description: error.message, variant: 'destructive' });
       setCentrosCusto([]);
-      if (isEditing && !isModal) navigate('/app/centros-custo');
+      if (isEditing && !isModal) navigate('/test/centros-custo');
     } else {
       const centers = data || [];
       setCentrosCusto(centers);
@@ -47,7 +47,7 @@ const CentroCustoForm = ({ onSaveSuccess, isModal = false }) => {
         const currentCenter = centers.find((center) => center.id === id);
         if (!currentCenter) {
           toast({ title: 'Centro de custo não encontrado', variant: 'destructive' });
-          if (!isModal) navigate('/app/centros-custo');
+          if (!isModal) navigate('/test/centros-custo');
         } else {
           setNome(currentCenter.nome_local || currentCenter.nome);
           setParentId(currentCenter.parent_id || null);
@@ -145,7 +145,7 @@ const CentroCustoForm = ({ onSaveSuccess, isModal = false }) => {
       if (onSaveSuccess) {
         onSaveSuccess(data);
       } else {
-        navigate('/app/centros-custo');
+        navigate('/test/centros-custo');
       }
     }
     setSaving(false);
@@ -238,7 +238,7 @@ const CentroCustoForm = ({ onSaveSuccess, isModal = false }) => {
             </div>
             <div className="flex justify-between items-center pt-6">
               {!isModal && (
-                <Button type="button" onClick={() => navigate('/app/centros-custo')} variant="outline" className="rounded-xl">
+                <Button type="button" onClick={() => navigate('/test/centros-custo')} variant="outline" className="rounded-xl">
                   <ArrowLeft className="w-5 h-5 mr-2" />
                   Voltar
                 </Button>

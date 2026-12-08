@@ -258,7 +258,7 @@ const CertificadoPage = () => {
           description: error.message, 
           variant: 'destructive' 
         });
-        navigate('/app/certificados');
+        navigate('/test/certificados');
       } finally {
         setLoading(false);
       }
@@ -321,7 +321,7 @@ const CertificadoPage = () => {
     clearSavedData();
     setFormData(initialFormState);
     setHasAutoSaveData(false);
-    navigate('/app/certificados');
+    navigate('/test/certificados');
   };
 
   const handleSubmit = async () => {
@@ -519,7 +519,7 @@ const CertificadoPage = () => {
 
       // Redirecionar
       setTimeout(() => {
-        navigate('/app/certificados');
+        navigate('/test/certificados');
       }, 1500);
 
     } catch (error) {
@@ -740,7 +740,7 @@ const CertificadoPage = () => {
             <CardFooter className="flex justify-between p-4 md:p-6">
               <Button
                 type="button"
-                onClick={() => navigate('/app/certificados')}
+                onClick={() => navigate('/test/certificados')}
                 variant="outline"
                 className="w-auto rounded-xl border-white/20 text-white hover:bg-white/10"
                 disabled={isGenerating}

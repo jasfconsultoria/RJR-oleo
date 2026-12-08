@@ -11,7 +11,7 @@ const ObraEditorPage = () => {
     return (
         <div className="space-y-6">
             <div className="flex items-center gap-4">
-                <Button variant="outline" size="icon" onClick={() => navigate('/app/obras')}>
+                <Button variant="outline" size="icon" onClick={() => navigate('/test/obras')}>
                     <ArrowLeft className="w-4 h-4" />
                 </Button>
                 <div>
@@ -23,8 +23,8 @@ const ObraEditorPage = () => {
             <div className="config-card max-w-5xl mx-auto p-4 sm:p-6">
                 <ObraForm
                     id={id}
-                    onSaveSuccess={() => navigate('/app/obras')}
-                    onCancel={() => navigate('/app/obras')}
+                    onSaveSuccess={() => navigate('/test/obras')}
+                    onCancel={() => navigate('/test/obras')}
                 />
             </div>
         </div>

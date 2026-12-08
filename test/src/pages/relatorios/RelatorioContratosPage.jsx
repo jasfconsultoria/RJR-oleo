@@ -15,6 +15,8 @@ import { MultiSelect } from '@/components/ui/MultiSelect';
 import { Pagination } from '@/components/ui/pagination';
 import { formatCnpjCpf, matchesClienteSearch } from '@/lib/utils';
 import { generateReportPdf, printPdfBlobUrl } from '@/lib/reportPdf';
+import { DateRangePicker } from '@/components/ui/date-range-picker';
+import { UserSearchableSelect } from '@/components/ui/UserSearchableSelect';
 
 const RelatorioContratosPage = () => {
   const [reportData, setReportData] = useState([]);
@@ -26,10 +28,14 @@ const RelatorioContratosPage = () => {
     searchTerm: '',
     statusVencimento: 'todos',
     statusContrato: 'todos',
+    startDate: null,
+    endDate: null,
+    userId: 'all',
   });
 
   const [availableStates, setAvailableStates] = useState([]);
   const [availableMunicipios, setAvailableMunicipios] = useState([]);
+  const [usuarios, setUsuarios] = useState([]);
   const { toast } = useToast();
   const debouncedFilters = useDebounce(filters, 500);
   const [currentPage, setCurrentPage] = useState(1);
@@ -37,6 +43,7 @@ const RelatorioContratosPage = () => {
   const [itemsPerPage, setItemsPerPage] = useState(25);
   const [municipioMap, setMunicipioMap] = useState({});
   const [empresa, setEmpresa] = useState(null);
+  const [advancedFiltersOpen, setAdvancedFiltersOpen] = useState(false);
 
   const fetchFiltersData = useCallback(async () => {
     try {
@@ -114,13 +121,33 @@ const RelatorioContratosPage = () => {
     fetchCompanySettings();
   }, [fetchCompanySettings]);
 
+  useEffect(() => {
+    const fetchUsuarios = async () => {
+      const { data, error } = await supabase.rpc('get_all_users');
+      if (error) {
+        console.error('Erro ao buscar usuários:', error);
+        toast({ title: 'Erro ao buscar usuários', description: error.message, variant: 'destructive' });
+        return;
+      }
+
+      const sortedUsers = (data || []).sort((a, b) =>
+        (a.full_name || a.email || '').localeCompare(b.full_name || b.email || '')
+      );
+      setUsuarios(sortedUsers);
+    };
+
+    fetchUsuarios();
+  }, [toast]);
+
   const estadoOptions = useMemo(
     () => availableStates.map(e => ({ value: e, label: e })),
     [availableStates]
   );
 
   const availableStatus = useMemo(() => {
-    return [...new Set(allData.map(c => c.status))].filter(Boolean).sort();
+    const statusSet = new Set(allData.map(c => c.status).filter(Boolean));
+    statusSet.add('Vencido');
+    return [...statusSet].sort();
   }, [allData]);
 
   const getFilteredContratos = useCallback((sourceData = allData) => {
@@ -154,7 +181,28 @@ const RelatorioContratosPage = () => {
     }
 
     if (debouncedFilters.statusContrato !== 'todos') {
-      filtered = filtered.filter(item => item.status === debouncedFilters.statusContrato);
+      if (debouncedFilters.statusContrato === 'Vencido') {
+        filtered = filtered.filter(item =>
+          item.status === 'Vencido' ||
+          (item.dias_vencimento !== null && item.dias_vencimento < 0)
+        );
+      } else {
+        filtered = filtered.filter(item => item.status === debouncedFilters.statusContrato);
+      }
+    }
+
+    if (debouncedFilters.startDate) {
+      const startDate = format(debouncedFilters.startDate, 'yyyy-MM-dd');
+      filtered = filtered.filter(item => item.data_inicio && item.data_inicio >= startDate);
+    }
+
+    if (debouncedFilters.endDate) {
+      const endDate = format(debouncedFilters.endDate, 'yyyy-MM-dd');
+      filtered = filtered.filter(item => item.data_inicio && item.data_inicio <= endDate);
+    }
+
+    if (debouncedFilters.userId && debouncedFilters.userId !== 'all') {
+      filtered = filtered.filter(item => item.user_id === debouncedFilters.userId);
     }
 
     return filtered;
@@ -264,6 +312,17 @@ const RelatorioContratosPage = () => {
     return labels[value] || value;
   };
 
+  const getUserName = (userId) => {
+    if (!userId) return 'Não informado';
+    const user = usuarios.find(item => item.id === userId);
+    return user?.full_name || user?.email || 'Não informado';
+  };
+
+  const getSelectedUserLabel = () => {
+    if (!filters.userId || filters.userId === 'all') return 'Todos';
+    return getUserName(filters.userId);
+  };
+
   const buildContratoExportRows = (data) => data.map(item => ({
     'Nº Contrato': item.numero_contrato,
     'Cliente': item.pessoa?.nome_fantasia || item.pessoa?.razao_social || 'N/A',
@@ -271,6 +330,7 @@ const RelatorioContratosPage = () => {
     'UF': item.pessoa?.estado || 'N/A',
     'Data Início': formatContractDate(item.data_inicio),
     'Data Fim': formatContractDate(item.data_fim),
+    'Usuário': getUserName(item.user_id),
     'Status': item.status,
     'Situação (Vencimento)': getVencimentoText(item)
   }));
@@ -325,6 +385,11 @@ const RelatorioContratosPage = () => {
           { label: 'Estado', value: filters.estado.length === 0 ? 'Todos' : filters.estado.join(', ') },
           { label: 'Município', value: filters.municipio.length === 0 ? 'Todos' : filters.municipio.map(m => municipioMap[m] || m).join(', ') },
           { label: 'Busca', value: filters.searchTerm || 'Todos' },
+          { label: 'Período', value: filters.startDate || filters.endDate
+            ? `${filters.startDate ? format(filters.startDate, 'dd/MM/yyyy') : 'Sem início'} a ${filters.endDate ? format(filters.endDate, 'dd/MM/yyyy') : 'Sem fim'}`
+            : 'Todos'
+          },
+          { label: 'Usuário', value: getSelectedUserLabel() },
           { label: 'Status', value: filters.statusContrato === 'todos' ? 'Todos' : filters.statusContrato },
           { label: 'Prazo', value: getStatusVencimentoLabel(filters.statusVencimento) },
         ],
@@ -358,6 +423,7 @@ const RelatorioContratosPage = () => {
           { header: 'Localidade', accessor: 'localidade', width: 38 },
           { header: 'Início', accessor: 'inicio', width: 22 },
           { header: 'Fim', accessor: 'fim', width: 22 },
+          { header: 'Usuário', accessor: 'usuario', width: 42 },
           { header: 'Status', accessor: 'status', width: 34 },
           { header: 'Vencimento', accessor: 'vencimento', width: 42 },
         ],
@@ -367,6 +433,7 @@ const RelatorioContratosPage = () => {
           localidade: item.pessoa ? `${municipioMap[item.pessoa.municipio] || item.pessoa.municipio || 'N/A'}, ${item.pessoa.estado || 'N/A'}` : 'N/A',
           inicio: formatContractDate(item.data_inicio),
           fim: formatContractDate(item.data_fim),
+          usuario: getUserName(item.user_id),
           status: item.status || 'N/A',
           vencimento: getVencimentoText(item),
         })),
@@ -470,6 +537,43 @@ const RelatorioContratosPage = () => {
               </select>
               <ChevronDown className="absolute right-3 top-1/2 -translate-y-1/2 h-4 w-4 text-white/50 pointer-events-none" />
             </div>
+          </div>
+
+          <div>
+            <button
+              type="button"
+              onClick={() => setAdvancedFiltersOpen(open => !open)}
+              className="flex items-center gap-2 text-sm font-medium text-emerald-200 hover:text-white transition-colors"
+              aria-expanded={advancedFiltersOpen}
+            >
+              Avançado
+              <ChevronDown className={`h-4 w-4 transition-transform ${advancedFiltersOpen ? 'rotate-180' : ''}`} />
+            </button>
+
+            {advancedFiltersOpen && (
+              <div className="grid grid-cols-1 md:grid-cols-12 gap-4 items-end mt-3 pt-3 border-t border-white/10">
+                <div className="md:col-span-6">
+                  <DateRangePicker
+                    startDate={filters.startDate}
+                    endDate={filters.endDate}
+                    onStartDateChange={date => setFilters(f => ({ ...f, startDate: date }))}
+                    onEndDateChange={date => setFilters(f => ({ ...f, endDate: date }))}
+                    startLabel="Período - início"
+                    endLabel="Período - fim"
+                    startId="contratos-period-start"
+                    endId="contratos-period-end"
+                  />
+                </div>
+                <div className="md:col-span-3">
+                  <UserSearchableSelect
+                    labelText="Usuário"
+                    value={filters.userId}
+                    onChange={value => setFilters(f => ({ ...f, userId: value || 'all' }))}
+                    users={usuarios}
+                  />
+                </div>
+              </div>
+            )}
           </div>
         </div>
 

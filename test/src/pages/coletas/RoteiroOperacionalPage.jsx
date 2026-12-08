@@ -174,7 +174,7 @@ const RoteiroOperacionalPage = () => {
 
     const handleAction = (type, cliente) => {
         if (type === 'concluir') {
-            navigate('/app/coletas/nova', { state: { preselectClienteId: cliente.id } });
+            navigate('/test/coletas/nova', { state: { preselectClienteId: cliente.id } });
         } else if (type === 'remarcar') {
             setSelectedForAction(cliente);
             setIsRescheduleOpen(true);
@@ -218,7 +218,7 @@ const RoteiroOperacionalPage = () => {
                 <Truck className="w-16 h-16 text-emerald-500/20 mb-4" />
                 <h2 className="text-xl font-bold text-white mb-2">Sem roteiro ativo</h2>
                 <p className="text-slate-400 mb-6">Selecione clientes na Agenda Operacional para gerar uma rota de trabalho.</p>
-                <Button onClick={() => navigate('/app/agenda')} className="bg-emerald-600 hover:bg-emerald-700">
+                <Button onClick={() => navigate('/test/agenda')} className="bg-emerald-600 hover:bg-emerald-700">
                     Ir para Agenda
                 </Button>
             </div>
@@ -232,7 +232,7 @@ const RoteiroOperacionalPage = () => {
             </Helmet>
 
             <div className="flex items-center justify-between gap-4 sticky top-0 bg-slate-900/80 backdrop-blur-md p-2 z-20 rounded-xl border border-white/5">
-                <Button variant="ghost" size="icon" onClick={() => navigate('/app/agenda')} className="text-white">
+                <Button variant="ghost" size="icon" onClick={() => navigate('/test/agenda')} className="text-white">
                     <ArrowLeft className="w-6 h-6" />
                 </Button>
                 <div className="text-center">

@@ -435,7 +435,7 @@ const ObrasList = () => {
                         variant="ghost"
                         size="icon"
                         className="h-8 w-8 text-slate-600 dark:text-slate-400"
-                        onClick={() => navigate(`/app/obras/${obra.id}/edit`)}
+                        onClick={() => navigate(`/test/obras/${obra.id}/edit`)}
                         title="Editar"
                     >
                         <Edit className="w-4 h-4" />
@@ -467,7 +467,7 @@ const ObrasList = () => {
                     <p className="text-slate-600 mt-2 text-sm sm:text-base">Gerencie as obras e centros de custo da empresa.</p>
                 </div>
                 <Button
-                    onClick={() => navigate('/app/obras/new')}
+                    onClick={() => navigate('/test/obras/new')}
                     className="save-button w-full sm:w-auto"
                 >
                     <PlusCircle className="w-4 h-4 mr-2" />
@@ -555,7 +555,7 @@ const ObrasList = () => {
                                                 <Button variant="ghost" size="icon" onClick={() => handleDuplicateClick(obra)} title="Duplicar">
                                                     <Copy className="w-4 h-4" />
                                                 </Button>
-                                                <Button variant="ghost" size="icon" onClick={() => navigate(`/app/obras/${obra.id}/edit`)} title="Editar">
+                                                <Button variant="ghost" size="icon" onClick={() => navigate(`/test/obras/${obra.id}/edit`)} title="Editar">
                                                     <Edit className="w-4 h-4" />
                                                 </Button>
                                                 {/*

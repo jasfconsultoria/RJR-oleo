@@ -1,7 +1,6 @@
 import React, { useEffect, useCallback, lazy, Suspense } from 'react';
 import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { Toaster } from '@/components/ui/toaster';
-import LandingPage from '@/pages/info/LandingPage';
 import AppLayout from '@/components/AppLayout';
 import LoginScreen from '@/pages/auth/LoginScreen';
 import ResetPasswordScreen from '@/pages/auth/ResetPasswordScreen';
@@ -80,21 +79,21 @@ const ProtectedRoute = ({ children, requiredRole, pathKey }) => {
   }
 
   if (!session) {
-    return <Navigate to="/app/login" state={{ from: location }} replace />;
+    return <Navigate to="/test/login" state={{ from: location }} replace />;
   }
 
   // Verificação de Role (Legado/Explícito)
   if (requiredRole) {
     const roles = Array.isArray(requiredRole) ? requiredRole : [requiredRole];
     if (!roles.includes(profile?.role)) {
-      return <Navigate to="/app/dashboard" replace />;
+      return <Navigate to="/test/dashboard" replace />;
     }
   }
 
   // Verificação de Permissão de Menu Dinâmica (Bloqueio de URL)
   if (pathKey && !canView(pathKey)) {
     console.warn(`🚫 Acesso negado para a rota: ${location.pathname} (chave: ${pathKey})`);
-    return <Navigate to="/app/dashboard" replace />;
+    return <Navigate to="/test/dashboard" replace />;
   }
 
   return children;
@@ -107,7 +106,7 @@ function App() {
 
   const handleSignOutAndRedirect = useCallback(async (isError = false) => {
     await signOut();
-    navigate('/app/login');
+    navigate('/test/login');
     if (isError) {
       toast({
         variant: "destructive",
@@ -139,27 +138,25 @@ function App() {
   return (
     <>
       <Routes>
-        {/* Landing page na raiz */}
-        <Route path="/" element={<LandingPage />} />
+        {/* Entrada direta no sistema */}
+        <Route path="/test" element={!session ? <Navigate to="/test/login" replace /> : <Navigate to="/test/dashboard" replace />} />
+        <Route path="/test/" element={!session ? <Navigate to="/test/login" replace /> : <Navigate to="/test/dashboard" replace />} />
         
         {/* Rotas públicas de assinatura e visualização */}
-        <Route path="/certificado-view" element={<CertificadoViewPage />} />
-        <Route path="/assinatura/recibo/:id" element={<AssinaturaReciboPage />} />
-        <Route path="/recibo/publico/:id" element={<ReciboPublicoPage />} />
-        <Route path="/assinatura/recibo-avulso/:id" element={<AssinaturaReciboAvulsoPage />} />
-        <Route path="/recibo-avulso/publico/:id" element={<ReciboAvulsoPublicoPage />} />
-        <Route path="/certificado/publico/:id" element={<CertificadoPublicoPage />} />
-        <Route path="/assinatura/:id" element={<AssinaturaPage />} />
-        <Route path="/contrato-assinado/:id" element={<ContratoAssinadoPage />} />
-        <Route path="/reset-password" element={<ResetPasswordScreen />} />
-        
-        {/* Rota padrão de /app redireciona para login ou dashboard */}
-        <Route path="/app" element={!session ? <Navigate to="/app/login" replace /> : <Navigate to="/app/dashboard" replace />} />
+        <Route path="/test/certificado-view" element={<CertificadoViewPage />} />
+        <Route path="/test/assinatura/recibo/:id" element={<AssinaturaReciboPage />} />
+        <Route path="/test/recibo/publico/:id" element={<ReciboPublicoPage />} />
+        <Route path="/test/assinatura/recibo-avulso/:id" element={<AssinaturaReciboAvulsoPage />} />
+        <Route path="/test/recibo-avulso/publico/:id" element={<ReciboAvulsoPublicoPage />} />
+        <Route path="/test/certificado/publico/:id" element={<CertificadoPublicoPage />} />
+        <Route path="/test/assinatura/:id" element={<AssinaturaPage />} />
+        <Route path="/test/contrato-assinado/:id" element={<ContratoAssinadoPage />} />
+        <Route path="/test/reset-password" element={<ResetPasswordScreen />} />
         
         {/* Rota de login */}
-        <Route path="/app/login" element={!session ? <LoginScreen /> : <Navigate to="/app/dashboard" />} />
+        <Route path="/test/login" element={!session ? <LoginScreen /> : <Navigate to="/test/dashboard" />} />
         <Route
-          path="/app/*"
+          path="/test/*"
           element={
             <MenuPermissionsProvider>
               <ProtectedRoute>
@@ -284,7 +281,7 @@ function App() {
                         <PermissionsPage />
                       </ProtectedRoute>
                     } />
-                    <Route path="*" element={<Navigate to="/app/dashboard" />} />
+                    <Route path="*" element={<Navigate to="/test/dashboard" />} />
                   </Routes>
                 </Suspense>
               </AppLayout>

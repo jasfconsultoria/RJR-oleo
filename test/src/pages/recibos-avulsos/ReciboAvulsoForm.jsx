@@ -219,7 +219,7 @@ const ReciboAvulsoForm = () => {
         description: error.message,
         variant: 'destructive'
       });
-      navigate('/app/financeiro/recibos');
+      navigate('/test/financeiro/recibos');
     } finally {
       setLoading(false);
     }
@@ -498,7 +498,7 @@ const ReciboAvulsoForm = () => {
 
         clearSavedData();
         await logAction('update_recibo_avulso', { recibo_id: id });
-        navigate('/app/financeiro/recibos');
+        navigate('/test/financeiro/recibos');
       } else {
         // Gerar número do recibo
         const { data: numeroData, error: numeroError } = await supabase
@@ -784,7 +784,7 @@ const ReciboAvulsoForm = () => {
               <div className="flex justify-between items-center pt-6">
                 <Button
                   type="button"
-                  onClick={() => navigate('/app/financeiro/recibos')}
+                  onClick={() => navigate('/test/financeiro/recibos')}
                   variant="outline"
                   className="rounded-xl"
                 >
@@ -822,7 +822,7 @@ const ReciboAvulsoForm = () => {
           isOpen={viewModalOpen}
           onClose={() => {
             setViewModalOpen(false);
-            navigate('/app/financeiro/recibos');
+            navigate('/test/financeiro/recibos');
           }}
         />
       )}

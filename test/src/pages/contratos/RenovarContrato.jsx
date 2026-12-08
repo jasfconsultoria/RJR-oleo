@@ -43,7 +43,7 @@ const RenovarContrato = () => {
 
       if (empresaError) {
         toast({ title: 'Erro ao carregar dados da empresa', description: empresaError.message, variant: 'destructive' });
-        navigate('/app/cadastro/contratos');
+        navigate('/test/cadastro/contratos');
         return;
       }
 
@@ -55,7 +55,7 @@ const RenovarContrato = () => {
 
       if (contractError || !contractData) {
         toast({ title: 'Erro ao carregar contrato', description: contractError?.message || 'Contrato não encontrado.', variant: 'destructive' });
-        navigate('/app/cadastro/contratos');
+        navigate('/test/cadastro/contratos');
         return;
       }
 
@@ -68,7 +68,7 @@ const RenovarContrato = () => {
           description: 'A renovação fica disponível após o vencimento do contrato.',
           variant: 'destructive',
         });
-        navigate('/app/cadastro/contratos');
+        navigate('/test/cadastro/contratos');
         return;
       }
 
@@ -176,7 +176,7 @@ const RenovarContrato = () => {
     <>
       <Helmet><title>Renovar Contrato - RJR Óleo</title></Helmet>
       <div className="max-w-3xl mx-auto space-y-6">
-        <Button variant="ghost" onClick={() => navigate('/app/cadastro/contratos')} className="text-emerald-200 hover:text-white">
+        <Button variant="ghost" onClick={() => navigate('/test/cadastro/contratos')} className="text-emerald-200 hover:text-white">
           <ArrowLeft className="mr-2 h-4 w-4" /> Voltar à lista
         </Button>
         <Card className="bg-white/10 border-white/10 text-white">

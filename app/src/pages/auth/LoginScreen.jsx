@@ -68,11 +68,11 @@ const LoginScreen = () => {
           transition={{ duration: 0.5 }}
           className="w-full max-w-md bg-white/10 backdrop-blur-lg rounded-2xl p-8 shadow-2xl relative"
         >
-          <Link to="/" className="absolute top-4 left-4">
+          <a href="https://rjroleo.com" className="absolute top-4 left-4">
             <Button variant="ghost" className="text-white hover:bg-white/20 rounded-xl">
               <ArrowLeft className="mr-2 h-4 w-4" /> Voltar
             </Button>
-          </Link>
+          </a>
           <div className="text-center mb-8">
             <h1 className="text-3xl font-bold text-white">Acessar Sistema</h1>
             <p className="text-emerald-200">Use suas credenciais para entrar.</p>

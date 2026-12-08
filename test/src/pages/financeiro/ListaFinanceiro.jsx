@@ -426,7 +426,7 @@ const ListaFinanceiro = ({ type }) => {
             </h1>
             <p className="text-emerald-200/80 mt-1">Gerencie as contas a {type === 'credito' ? 'receber' : 'pagar'}.</p>
           </div>
-          <Button onClick={() => navigate(`/app/financeiro/${type}/novo`)} className="bg-emerald-600 hover:bg-emerald-700 text-white w-full sm:w-auto rounded-xl">
+          <Button onClick={() => navigate(`/test/financeiro/${type}/novo`)} className="bg-emerald-600 hover:bg-emerald-700 text-white w-full sm:w-auto rounded-xl">
             <PlusCircle className="mr-2 h-4 w-4" /> Novo {title}
           </Button>
         </div>
@@ -577,7 +577,7 @@ const ListaFinanceiro = ({ type }) => {
                                         size="icon"
                                         title="Editar Lançamento"
                                         className={`text-yellow-400 hover:text-yellow-300 rounded-xl ${isLinkedToColeta ? 'opacity-50 cursor-not-allowed' : ''}`}
-                                        onClick={() => navigate(`/app/financeiro/${type}/editar/${entry.id}`)}
+                                        onClick={() => navigate(`/test/financeiro/${type}/editar/${entry.id}`)}
                                         disabled={isLinkedToColeta}
                                       >
                                         <Edit className="h-4 w-4" />

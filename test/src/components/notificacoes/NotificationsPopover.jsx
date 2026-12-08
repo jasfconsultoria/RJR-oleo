@@ -165,7 +165,7 @@ const NotificationsPopover = () => {
         <div className="p-2 border-t border-emerald-800/60 bg-emerald-900/20 rounded-b-xl text-center">
             {user?.role === 'super_admin' ? (
                 <button 
-                  onClick={() => { setIsOpen(false); navigate('/app/config/notificacoes'); }}
+                  onClick={() => { setIsOpen(false); navigate('/test/config/notificacoes'); }}
                   className="w-full text-xs text-emerald-400 hover:text-emerald-300 py-1 transition-colors font-medium">
                   Configurações de Notificação
                 </button>

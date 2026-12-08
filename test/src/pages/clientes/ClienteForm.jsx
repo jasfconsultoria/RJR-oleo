@@ -304,7 +304,7 @@ const ClienteForm = ({ onSaveSuccess, isModal = false, personType = 'pessoa', on
       return;
     }
 
-    navigate('/app/cadastro/clientes/mapa', {
+    navigate('/test/cadastro/clientes/mapa', {
       state: {
         returnTo: location.pathname,
         currentData: formData
@@ -944,11 +944,11 @@ const ClienteForm = ({ onSaveSuccess, isModal = false, personType = 'pessoa', on
       onCancel();
     } else {
       if (personType === 'fornecedor') {
-        navigate('/app/cadastro/fornecedores');
+        navigate('/test/cadastro/fornecedores');
       } else if (personType === 'cliente') {
-        navigate('/app/cadastro/clientes');
+        navigate('/test/cadastro/clientes');
       } else {
-        navigate('/app/cadastro');
+        navigate('/test/cadastro');
       }
     }
   };
@@ -1134,11 +1134,11 @@ const ClienteForm = ({ onSaveSuccess, isModal = false, personType = 'pessoa', on
         onSaveSuccess(data);
       } else {
         if (personType === 'fornecedor') {
-          navigate('/app/cadastro/fornecedores');
+          navigate('/test/cadastro/fornecedores');
         } else if (personType === 'cliente') {
-          navigate('/app/cadastro/clientes');
+          navigate('/test/cadastro/clientes');
         } else {
-          navigate('/app/cadastro');
+          navigate('/test/cadastro');
         }
       }
     }

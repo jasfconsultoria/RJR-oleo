@@ -344,7 +344,7 @@ const ListaMovimentacoesFinanceiroPage = () => {
   };
 
   const getEditRoute = (mov) => {
-    return mov.type === 'credito' ? `/app/financeiro/credito/editar/${mov.id}` : `/app/financeiro/debito/editar/${mov.id}`;
+    return mov.type === 'credito' ? `/test/financeiro/credito/editar/${mov.id}` : `/test/financeiro/debito/editar/${mov.id}`;
   };
 
   const CustomTooltip = ({ active, payload, label }) => {
@@ -372,10 +372,10 @@ const ListaMovimentacoesFinanceiroPage = () => {
             <p className="text-emerald-200/80 mt-1">Visualize e gerencie todos os créditos e débitos do sistema.</p>
           </div>
           <div className="flex gap-2 flex-wrap justify-end w-full sm:w-auto">
-            <Button onClick={() => navigate('/app/financeiro/credito/novo')} className="bg-green-600 hover:bg-green-700 text-white w-full sm:w-auto rounded-xl">
+            <Button onClick={() => navigate('/test/financeiro/credito/novo')} className="bg-green-600 hover:bg-green-700 text-white w-full sm:w-auto rounded-xl">
               <PlusCircle className="mr-2 h-4 w-4" /> Novo Crédito
             </Button>
-            <Button onClick={() => navigate('/app/financeiro/debito/novo')} className="bg-red-600 hover:bg-red-700 text-white w-full sm:w-auto rounded-xl">
+            <Button onClick={() => navigate('/test/financeiro/debito/novo')} className="bg-red-600 hover:bg-red-700 text-white w-full sm:w-auto rounded-xl">
               <PlusCircle className="mr-2 h-4 w-4" /> Novo Débito
             </Button>
           </div>

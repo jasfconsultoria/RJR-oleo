@@ -740,7 +740,7 @@ const RowActions = ({
         variant="ghost"
         size="icon"
         title="Ver Coletas"
-        onClick={() => navigate(`/app/coletas?clienteId=${cliente.id}`)}
+        onClick={() => navigate(`/test/coletas?clienteId=${cliente.id}`)}
       >
         <Truck className="h-4 w-4 text-emerald-400" />
       </Button>
@@ -763,12 +763,12 @@ const RowActions = ({
         variant="ghost"
         size="icon"
         title="Ver Contratos"
-        onClick={() => navigate(`/app/cadastro/contratos?clienteId=${cliente.id}`)}
+        onClick={() => navigate(`/test/cadastro/contratos?clienteId=${cliente.id}`)}
       >
         <FileText className="h-4 w-4 text-cyan-400" />
       </Button>
 
-      <Link to={`/app/cadastro/${personType === 'fornecedor' ? 'fornecedores' : 'clientes'}/editar/${cliente.id}`}>
+      <Link to={`/test/cadastro/${personType === 'fornecedor' ? 'fornecedores' : 'clientes'}/editar/${cliente.id}`}>
         <Button variant="ghost" size="icon" title={`Editar ${labels.singularNoun}`}>
           <Edit className="h-4 w-4 text-yellow-400" />
         </Button>
@@ -826,7 +826,7 @@ const ListaClientes = ({ personType = 'pessoa' }) => {
   const totalPages = Math.ceil(totalCount / pageSize);
 
   const handleViewContracts = (clienteId) => {
-    navigate(`/app/cadastro/contratos`, {
+    navigate(`/test/cadastro/contratos`, {
       state: { clienteId }
     });
   };
@@ -887,7 +887,7 @@ const ListaClientes = ({ personType = 'pessoa' }) => {
           </div>
 
           <Link
-            to={personType === 'fornecedor' ? '/app/cadastro/fornecedores/novo' : '/app/cadastro/clientes/novo'}
+            to={personType === 'fornecedor' ? '/test/cadastro/fornecedores/novo' : '/test/cadastro/clientes/novo'}
             state={{ clearForm: true }}
             className='w-full sm:w-auto'
           >

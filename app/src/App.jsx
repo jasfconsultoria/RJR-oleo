@@ -1,7 +1,6 @@
 import React, { useEffect, useCallback, lazy, Suspense } from 'react';
 import { Routes, Route, Navigate, useLocation, useNavigate } from 'react-router-dom';
 import { Toaster } from '@/components/ui/toaster';
-import LandingPage from '@/pages/info/LandingPage';
 import AppLayout from '@/components/AppLayout';
 import LoginScreen from '@/pages/auth/LoginScreen';
 import ResetPasswordScreen from '@/pages/auth/ResetPasswordScreen';
@@ -139,8 +138,9 @@ function App() {
   return (
     <>
       <Routes>
-        {/* Landing page na raiz */}
-        <Route path="/" element={<LandingPage />} />
+        {/* Entrada direta no sistema */}
+        <Route path="/app" element={!session ? <Navigate to="/app/login" replace /> : <Navigate to="/app/dashboard" replace />} />
+        <Route path="/app/" element={!session ? <Navigate to="/app/login" replace /> : <Navigate to="/app/dashboard" replace />} />
         
         {/* Rotas públicas de assinatura e visualização */}
         <Route path="/certificado-view" element={<CertificadoViewPage />} />

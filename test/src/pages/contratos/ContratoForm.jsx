@@ -83,12 +83,12 @@ const ContratoForm = () => {
 
         if (error) {
             toast({ title: 'Erro ao carregar contrato', variant: 'destructive' });
-            navigate('/app/cadastro/contratos');
+            navigate('/test/cadastro/contratos');
         } else {
             const userRole = localStorage.getItem('userRole') || 'coletor';
             if (userRole === 'coletor' && ['Ativo', 'Vencido'].includes(data.status)) {
                 toast({ title: 'Acesso negado', description: 'Perfil coletar não pode editar contratos que estejam ativos.', variant: 'destructive' });
-                navigate('/app/cadastro/contratos');
+                navigate('/test/cadastro/contratos');
                 return;
             }
 
@@ -401,7 +401,7 @@ const ContratoForm = () => {
             });
 
             setTimeout(() => {
-                navigate('/app/cadastro/contratos');
+                navigate('/test/cadastro/contratos');
             }, 800);
 
         } catch (error) {
@@ -517,7 +517,7 @@ const ContratoForm = () => {
                         />
                     </CardContent>
                     <CardFooter className="flex justify-between">
-                        <Button variant="outline" onClick={() => navigate('/app/cadastro/contratos')} disabled={isSaving}>
+                        <Button variant="outline" onClick={() => navigate('/test/cadastro/contratos')} disabled={isSaving}>
                             <ArrowLeft className="mr-2 h-4 w-4" /> Voltar
                         </Button>
                         <div className="flex flex-wrap justify-end gap-2">

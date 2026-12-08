@@ -45,7 +45,7 @@ export const CertificadosHeader = ({ certificados, startDate, endDate }) => {
           <FileDown className="mr-2 h-4 w-4" />
           Exportar
         </Button>
-        <Link to="/app/certificados/novo" className='w-full sm:w-auto'>
+        <Link to="/test/certificados/novo" className='w-full sm:w-auto'>
           <Button className="bg-emerald-600 hover:bg-emerald-700 text-white w-full">
             <PlusCircle className="mr-2 h-4 w-4" />
             Novo Certificado

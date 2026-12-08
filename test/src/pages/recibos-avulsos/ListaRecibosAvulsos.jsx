@@ -408,7 +408,7 @@ const ListaRecibosAvulsos = () => {
             </h1>
             <p className="text-emerald-200/80 mt-1">Gerencie recibos para clientes, fornecedores e coletores</p>
           </div>
-          <Link to="/app/financeiro/recibos/novo">
+          <Link to="/test/financeiro/recibos/novo">
             <Button className="bg-emerald-600 hover:bg-emerald-700 text-white">
               <PlusCircle className="mr-2 h-4 w-4" />
               Novo Recibo
@@ -515,7 +515,7 @@ const ListaRecibosAvulsos = () => {
                               <Button
                                 variant="ghost"
                                 size="icon"
-                                onClick={() => navigate(`/app/financeiro/recibos/editar/${recibo.id}`)}
+                                onClick={() => navigate(`/test/financeiro/recibos/editar/${recibo.id}`)}
                                 title={recibo.assinatura_url ? "Recibo assinado não pode ser editado" : "Editar Recibo"}
                                 disabled={!!recibo.assinatura_url}
                                 className="text-yellow-400 hover:text-yellow-300 rounded-xl disabled:opacity-50 disabled:cursor-not-allowed"

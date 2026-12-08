@@ -425,7 +425,7 @@ const ColetaForm = () => {
 
     if (error) {
       toast({ title: "Erro", description: "Coleta não encontrada.", variant: "destructive" });
-      navigate('/app/coletas');
+      navigate('/test/coletas');
     } else {
       const fullDateUTC = new Date(data.data_coleta);
       const zonedDate = utcToZonedTime(fullDateUTC, empresaTimezone);
@@ -762,7 +762,7 @@ const ColetaForm = () => {
 
       // Navegar para o recibo
       console.log('DEBUG - Navegando para recibo:', savedData.id);
-      navigate(`/app/recibo/${savedData.id}`);
+      navigate(`/test/recibo/${savedData.id}`);
 
     } catch (error) {
       console.error('Erro no processo de salvamento:', error);

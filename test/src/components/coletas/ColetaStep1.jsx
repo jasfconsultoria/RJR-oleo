@@ -678,7 +678,7 @@ export function ColetaStep1({ data, onNext, onUpdate, profile, empresaTimezone }
         <div className="flex justify-between items-center pt-6">
           <Button
             type="button"
-            onClick={() => navigate('/app/coletas')}
+            onClick={() => navigate('/test/coletas')}
             variant="outline"
             className="rounded-xl"
           >

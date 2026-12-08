@@ -220,7 +220,7 @@ const EntradaFormPage = () => {
         description: error.message, 
         variant: 'destructive' 
       });
-      navigate('/app/estoque/movimentacoes');
+      navigate('/test/estoque/movimentacoes');
     } finally {
       setLoading(false);
       console.log('✅ Fetch finalizado');
@@ -464,7 +464,7 @@ const EntradaFormPage = () => {
       setHasAutoSaveData(false);
       
       toast({ title: `Movimentação de ${formData.tipo} ${isEditing ? 'atualizada' : 'registrada'} com sucesso!` });
-      navigate('/app/estoque/movimentacoes');
+      navigate('/test/estoque/movimentacoes');
 
     } catch (error) {
       toast({ title: `Erro ao salvar movimentação de ${formData.tipo}`, description: error.message, variant: 'destructive' });
@@ -478,7 +478,7 @@ const EntradaFormPage = () => {
   };
 
   const handleBack = () => {
-    navigate('/app/estoque/movimentacoes');
+    navigate('/test/estoque/movimentacoes');
   };
 
   if (loading) {

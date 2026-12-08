@@ -156,7 +156,7 @@ const FinanceiroForm = ({ type }) => {
 
   const title = type === 'credito' ? 'Crédito' : 'Débito';
   const entityLabel = type === 'credito' ? 'Cliente' : 'Fornecedor';
-  const onBackPath = `/app/financeiro/${type}`;
+  const onBackPath = `/test/financeiro/${type}`;
 
   // Validação segura para valores numéricos
   const parsedTotalValue = useMemo(() => {
@@ -382,7 +382,7 @@ const FinanceiroForm = ({ type }) => {
         description: error.message,
         variant: 'destructive'
       });
-      navigate(`/app/financeiro/${type}`);
+      navigate(`/test/financeiro/${type}`);
     } finally {
       setLoading(false);
       hasFetchedInitialData.current = true;
@@ -923,7 +923,7 @@ const FinanceiroForm = ({ type }) => {
                 size="sm"
                 onClick={() => {
                   dismiss();
-                  navigate(`/app/financeiro/${type}`);
+                  navigate(`/test/financeiro/${type}`);
                 }}
                 className="border-gray-300 text-gray-700 hover:bg-gray-100"
               >
@@ -980,10 +980,10 @@ const FinanceiroForm = ({ type }) => {
                     });
 
                     // Navega para a lista de recibos informando qual abrir e para onde voltar
-                    navigate('/app/financeiro/recibos', {
+                    navigate('/test/financeiro/recibos', {
                       state: {
                         openReciboId: newRecibo.id,
-                        returnPath: `/app/financeiro/${type}`
+                        returnPath: `/test/financeiro/${type}`
                       }
                     });
 
@@ -1003,7 +1003,7 @@ const FinanceiroForm = ({ type }) => {
           ),
         });
       } else {
-        navigate(`/app/financeiro/${type}`);
+        navigate(`/test/financeiro/${type}`);
       }
 
     } catch (error) {

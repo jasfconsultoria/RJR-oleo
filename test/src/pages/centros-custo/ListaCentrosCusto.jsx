@@ -113,7 +113,7 @@ const ListaCentrosCusto = () => {
       <Button
         variant="ghost"
         size="icon"
-        onClick={() => navigate(`/app/centros-custo/editar/${centro.id}`)}
+        onClick={() => navigate(`/test/centros-custo/editar/${centro.id}`)}
         className="text-yellow-400 hover:text-yellow-300 rounded-xl"
         aria-label={`Editar ${getCostCenterLocalName(centro)}`}
       >
@@ -162,7 +162,7 @@ const ListaCentrosCusto = () => {
             </h1>
             <p className="text-emerald-200/80 mt-1">Gerencie os centros de custo da empresa.</p>
           </div>
-          <Button onClick={() => navigate('/app/centros-custo/novo')} className="bg-emerald-600 hover:bg-emerald-700 text-white w-full sm:w-auto rounded-xl">
+          <Button onClick={() => navigate('/test/centros-custo/novo')} className="bg-emerald-600 hover:bg-emerald-700 text-white w-full sm:w-auto rounded-xl">
             <PlusCircle className="mr-2 h-4 w-4" />
             Novo Centro de Custo
           </Button>

@@ -1,5 +1,5 @@
 import React, { useState, useEffect } from 'react';
-import { Calendar, Search, Filter } from 'lucide-react';
+import { Search, Filter } from 'lucide-react';
 import { Label } from '@/components/ui/label';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
@@ -22,7 +22,9 @@ const ColetasFilters = ({
   endDate,
   setEndDate,
   tipoColeta,
-  setTipoColeta
+  setTipoColeta,
+  statusColeta,
+  setStatusColeta
 }) => {
   const isNumeroColetaSearching = coletaSearchTerm !== '';
   const [showFilters, setShowFilters] = useState(false);
@@ -59,9 +61,8 @@ const ColetasFilters = ({
       </div>
 
       <div className={`${isMobile && !showFilters ? 'hidden' : 'block'}`}>
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-4 items-end">
-
-          <div className="lg:col-span-2">
+        <div className="grid grid-cols-1 md:grid-cols-3 xl:grid-cols-[0.9fr_1.8fr_1fr_1.15fr_1.15fr_1.35fr] gap-3 items-end">
+          <div>
             <Label htmlFor="numeroColetaSearch" className="block text-white mb-1 text-sm">Nº Coleta</Label>
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-white/70" />
@@ -76,7 +77,7 @@ const ColetasFilters = ({
             </div>
           </div>
 
-          <div className="relative z-20 lg:col-span-4">
+          <div className="relative z-20">
             <Label htmlFor="clientSearch" className="block text-white mb-1 text-sm">Cliente</Label>
             <div className="relative">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-5 w-5 text-white/70" />
@@ -92,7 +93,7 @@ const ColetasFilters = ({
             </div>
           </div>
 
-          <div className="lg:col-span-2">
+          <div>
             <Label htmlFor="tipoFilter" className="block text-white mb-1 text-sm">Tipo</Label>
             <Select
               value={tipoColeta || 'Todas'}
@@ -114,8 +115,7 @@ const ColetasFilters = ({
             </Select>
           </div>
 
-          {/* Datas ocupam 2 colunas cada */}
-          <div className="lg:col-span-2">
+          <div>
             <Label htmlFor="startDate" className="block text-white mb-1 text-sm">Data Início</Label>
             <Input
               id="startDate"
@@ -126,7 +126,7 @@ const ColetasFilters = ({
               disabled={isNumeroColetaSearching}
             />
           </div>
-          <div className="lg:col-span-2">
+          <div>
             <Label htmlFor="endDate" className="block text-white mb-1 text-sm">Data Fim</Label>
             <Input
               id="endDate"
@@ -136,6 +136,27 @@ const ColetasFilters = ({
               className="w-full bg-white/20 border border-white/30 text-white rounded-xl px-3 py-2 h-10 focus:outline-none focus:ring-2 focus:ring-emerald-400 text-sm"
               disabled={isNumeroColetaSearching}
             />
+          </div>
+          <div>
+            <Label htmlFor="statusFilter" className="block text-white mb-1 text-sm">Status</Label>
+            <Select
+              value={statusColeta || 'Todos'}
+              onValueChange={(value) => setStatusColeta(value === 'Todos' ? '' : value)}
+              disabled={isNumeroColetaSearching}
+            >
+              <SelectTrigger
+                id="statusFilter"
+                className="bg-white/20 border-white/30 text-white rounded-xl focus:ring-emerald-400"
+              >
+                <SelectValue placeholder="Status" />
+              </SelectTrigger>
+              <SelectContent className="bg-emerald-900 border-white/20 text-white">
+                <SelectItem value="Todos">Todos</SelectItem>
+                <SelectItem value="Finalizada">Finalizada</SelectItem>
+                <SelectItem value="Aguardando Assinatura">Aguardando Assinatura</SelectItem>
+                <SelectItem value="Exclusão Pendente">Exclusão Pendente</SelectItem>
+              </SelectContent>
+            </Select>
           </div>
         </div>
       </div>

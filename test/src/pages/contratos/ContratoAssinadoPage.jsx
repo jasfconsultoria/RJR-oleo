@@ -118,7 +118,7 @@ import React, { useState, useEffect, useRef } from 'react';
               <h2 className="text-2xl font-bold mb-2">Erro ao Carregar Contrato</h2>
               <p className="text-center text-gray-300 mb-6">{error}</p>
               <Button asChild variant="outline">
-                <Link to="/app/dashboard"><ArrowLeft className="mr-2 h-4 w-4" /> Voltar ao Início</Link>
+                <Link to="/test/dashboard"><ArrowLeft className="mr-2 h-4 w-4" /> Voltar ao Início</Link>
               </Button>
             </div>
           );
@@ -141,7 +141,7 @@ import React, { useState, useEffect, useRef } from 'react';
                 </div>
                 <div className="mt-6 flex justify-between items-center gap-4">
                     <Button 
-                        onClick={() => navigate('/app/cadastro/contratos')}
+                        onClick={() => navigate('/test/cadastro/contratos')}
                         variant="outline" 
                         className="text-white border-white/50 hover:bg-white/20 hover:text-white text-base px-6 py-3"
                     >

@@ -135,7 +135,7 @@ const ListaProdutosPage = () => {
             </h1>
             <p className="text-emerald-200/80 mt-1">Gerencie os produtos disponíveis no estoque.</p>
           </div>
-          <Button onClick={() => navigate('/app/estoque/produtos/novo')} className="bg-emerald-600 hover:bg-emerald-700 text-white w-full sm:w-auto rounded-xl">
+          <Button onClick={() => navigate('/test/estoque/produtos/novo')} className="bg-emerald-600 hover:bg-emerald-700 text-white w-full sm:w-auto rounded-xl">
             <PlusCircle className="mr-2 h-4 w-4" /> Novo Produto
           </Button>
         </motion.div>
@@ -209,7 +209,7 @@ const ListaProdutosPage = () => {
                                 variant="ghost"
                                 size="icon"
                                 className="text-yellow-400 hover:text-yellow-300 rounded-xl"
-                                onClick={() => navigate(`/app/estoque/produtos/editar/${produto.id}`)}
+                                onClick={() => navigate(`/test/estoque/produtos/editar/${produto.id}`)}
                                 disabled={!canEdit}
                               >
                                 <Edit className="h-4 w-4" />

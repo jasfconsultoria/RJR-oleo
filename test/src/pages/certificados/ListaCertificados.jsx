@@ -180,7 +180,7 @@ const ListaCertificados = () => {
       window.open(url, '_blank');
     } else {
       toast({ title: 'PDF não gerado', description: 'Redirecionando para gerar o PDF...', variant: 'default' });
-      navigate(`/app/certificados/view/${cert.id}`, { state: { autoGenerate: true } });
+      navigate(`/test/certificados/view/${cert.id}`, { state: { autoGenerate: true } });
     }
   };
 
@@ -206,7 +206,7 @@ const ListaCertificados = () => {
   };
 
   const handleEdit = (cert) => {
-    navigate(`/app/certificados/editar/${cert.id}`);
+    navigate(`/test/certificados/editar/${cert.id}`);
   };
 
   const handleOpenViewModal = (cert) => {

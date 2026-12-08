@@ -206,7 +206,7 @@ const VisitasList = () => {
                         variant="ghost"
                         size="icon"
                         className="h-8 w-8 text-slate-600 dark:text-slate-400"
-                        onClick={() => navigate(`/app/obras/visitas/${visita.id}/editar`)}
+                        onClick={() => navigate(`/test/obras/visitas/${visita.id}/editar`)}
                         title="Editar"
                     >
                         <Edit className="w-4 h-4" />
@@ -224,7 +224,7 @@ const VisitasList = () => {
                         variant="ghost"
                         size="icon"
                         className="h-8 w-8 text-slate-600 dark:text-slate-400"
-                        onClick={() => navigate(`/app/obras/visitas/${visita.id}/editar`)}
+                        onClick={() => navigate(`/test/obras/visitas/${visita.id}/editar`)}
                         title="Editar"
                     >
                         <Edit className="w-4 h-4" />
@@ -354,9 +354,9 @@ const VisitasList = () => {
 
         // Fallback: navegação interna se nada mais funcionar
         if (visita.obra_id) {
-            navigate(`/app/obras/visitas/nova?obraId=${visita.obra_id}`);
+            navigate(`/test/obras/visitas/nova?obraId=${visita.obra_id}`);
         } else {
-            navigate('/app/obras/visitas/nova');
+            navigate('/test/obras/visitas/nova');
         }
     };
 
@@ -371,7 +371,7 @@ const VisitasList = () => {
                     <p className="text-slate-600 mt-2 text-sm sm:text-base">Histórico e agendamento de visitas científicas às obras.</p>
                 </div>
                 <Button
-                    onClick={() => navigate('/app/obras/visitas/nova')}
+                    onClick={() => navigate('/test/obras/visitas/nova')}
                     className="save-button w-full sm:w-auto"
                 >
                     <PlusCircle className="w-4 h-4 mr-2" />
@@ -445,7 +445,7 @@ const VisitasList = () => {
                                                 <Button variant="ghost" size="icon" onClick={() => handleDuplicateClick(v)} title="Duplicar">
                                                     <Copy className="w-4 h-4" />
                                                 </Button>
-                                                <Button variant="ghost" size="icon" onClick={() => navigate(`/app/obras/visitas/${v.id}/editar`)} title="Editar/Remarcar">
+                                                <Button variant="ghost" size="icon" onClick={() => navigate(`/test/obras/visitas/${v.id}/editar`)} title="Editar/Remarcar">
                                                     <Edit className="w-4 h-4" />
                                                 </Button>
                                                 {/*

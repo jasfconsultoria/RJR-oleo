@@ -418,7 +418,7 @@ const AgendaColetasPage = () => {
         const selectedClientObjects = clientes.filter(c => selectedClients.includes(c.id));
 
         if (!navigator.geolocation) {
-            navigate('/app/roteiro', { state: { clientIds: selectedClients } });
+            navigate('/test/roteiro', { state: { clientIds: selectedClients } });
             return;
         }
 
@@ -430,14 +430,14 @@ const AgendaColetasPage = () => {
                 const withCoords = selectedClientObjects.filter(c => c.latitude && c.longitude);
                 if (withCoords.length > 1) {
                     const sorted = sortByNearestNeighbor(latitude, longitude, selectedClientObjects);
-                    navigate('/app/roteiro', { state: { clientIds: sorted.map(c => c.id) } });
+                    navigate('/test/roteiro', { state: { clientIds: sorted.map(c => c.id) } });
                 } else {
-                    navigate('/app/roteiro', { state: { clientIds: selectedClients } });
+                    navigate('/test/roteiro', { state: { clientIds: selectedClients } });
                 }
             },
             () => {
                 toast({ title: "Localização negada", description: "Gerando roteiro na ordem de seleção." });
-                navigate('/app/roteiro', { state: { clientIds: selectedClients } });
+                navigate('/test/roteiro', { state: { clientIds: selectedClients } });
             },
             { timeout: 8000 }
         );

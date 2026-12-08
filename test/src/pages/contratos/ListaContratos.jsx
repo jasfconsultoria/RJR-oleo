@@ -306,11 +306,11 @@ const ListaContratos = () => {
       toast({ title: 'Permissão negada', description: 'Perfil coletar não pode editar contratos que estejam ativos.', variant: 'destructive' });
       return;
     }
-    navigate(`/app/cadastro/contratos/editar/${contrato.id}`);
+    navigate(`/test/cadastro/contratos/editar/${contrato.id}`);
   };
 
   const handleInitiateRenewal = (contrato) => {
-    navigate(`/app/cadastro/contratos/renovar/${contrato.id}`);
+    navigate(`/test/cadastro/contratos/renovar/${contrato.id}`);
   };
 
   const handleConfirmedDelete = async (secondAdmin) => {
@@ -496,7 +496,7 @@ const ListaContratos = () => {
             </h1>
             <p className="text-emerald-200/80 mt-1">Gerencie os contratos de prestação de serviços.</p>
           </div>
-          <Button onClick={() => navigate('/app/cadastro/contratos/novo')} className="bg-emerald-600 hover:bg-emerald-700 text-white w-full sm:w-auto rounded-xl">
+          <Button onClick={() => navigate('/test/cadastro/contratos/novo')} className="bg-emerald-600 hover:bg-emerald-700 text-white w-full sm:w-auto rounded-xl">
             <PlusCircle className="mr-2 h-4 w-4" /> Novo Contrato
           </Button>
         </motion.div>

@@ -26,6 +26,7 @@ const ListaColetas = () => {
   const [coletaSearchTerm, setColetaSearchTerm] = useState('');
   const [clientSearchTerm, setClientSearchTerm] = useState('');
   const [tipoColeta, setTipoColeta] = useState(''); // Novo filtro
+  const [statusColeta, setStatusColeta] = useState('');
   const [searchParams] = useSearchParams();
   const clienteId = searchParams.get('clienteId');
 
@@ -63,6 +64,7 @@ const ListaColetas = () => {
   const debouncedStartDate = useDebounce(startDate, 500);
   const debouncedEndDate = useDebounce(endDate, 500);
   const debouncedTipoColeta = useDebounce(tipoColeta, 500); // Novo debounce
+  const debouncedStatusColeta = useDebounce(statusColeta, 500);
   const { toast } = useToast();
 
   const pageSize = useMemo(() => Number(empresa?.items_per_page || 25), [empresa]);
@@ -147,6 +149,14 @@ const ListaColetas = () => {
         query = query.eq('cliente_id', clienteId);
       }
 
+      if (debouncedStatusColeta === 'Finalizada') {
+        query = query.eq('status_recibo', 'assinado');
+      } else if (debouncedStatusColeta === 'Aguardando Assinatura') {
+        query = query.in('status_recibo', ['nao_gerado', 'pendente_assinatura']);
+      } else if (debouncedStatusColeta === 'Exclusão Pendente') {
+        query = query.eq('delete_request_status', 'pending');
+      }
+
       if (debouncedColetaSearchTerm) {
         const searchTerm = debouncedColetaSearchTerm.trim();
         const isNumericSearch = /^\d+$/.test(searchTerm);
@@ -189,7 +199,7 @@ const ListaColetas = () => {
         setLoading(false);
       }
     }
-  }, [profileLoading, profile, empresa, userRole, userId, clienteId, debouncedColetaSearchTerm, debouncedClientSearchTerm, debouncedStartDate, debouncedEndDate, debouncedTipoColeta, currentPage, pageSize, sortConfig, toast]);
+  }, [profileLoading, profile, empresa, userRole, userId, clienteId, debouncedColetaSearchTerm, debouncedClientSearchTerm, debouncedStartDate, debouncedEndDate, debouncedTipoColeta, debouncedStatusColeta, currentPage, pageSize, sortConfig, toast]);
 
   // 3. Effect ÚNICO para disparar buscas baseadas em mudanças de filtro/perfil
   // Isso unifica o carregamento e evita as "piscadas" por triggers múltiplos
@@ -200,13 +210,13 @@ const ListaColetas = () => {
       fetchPeriodTotals();
     }
     return () => { isCurrent.active = false; };
-  }, [fetchColetas, fetchPeriodTotals, userRole, debouncedStartDate, debouncedEndDate, debouncedTipoColeta]);
+  }, [fetchColetas, fetchPeriodTotals, userRole, debouncedStartDate, debouncedEndDate, debouncedTipoColeta, debouncedStatusColeta]);
 
   // Resetar página quando filtros mudam
   useEffect(() => {
     setCurrentPage(1);
     if (coletaSearchTerm) setClientSearchTerm('');
-  }, [debouncedColetaSearchTerm, debouncedClientSearchTerm, debouncedStartDate, debouncedEndDate, debouncedTipoColeta, pageSize, coletaSearchTerm]);
+  }, [debouncedColetaSearchTerm, debouncedClientSearchTerm, debouncedStartDate, debouncedEndDate, debouncedTipoColeta, debouncedStatusColeta, pageSize, coletaSearchTerm]);
 
   const refreshColetasData = useCallback(async () => {
     await Promise.all([fetchColetas(), fetchPeriodTotals()]);
@@ -432,7 +442,7 @@ const ListaColetas = () => {
             </h1>
             <p className="text-emerald-200/80 mt-1">Visualize e gerencie as coletas realizadas.</p>
           </div>
-          <Link to="/app/coletas/nova" className='w-full sm:w-auto'>
+          <Link to="/test/coletas/nova" className='w-full sm:w-auto'>
             <Button className="bg-emerald-600 hover:bg-emerald-700 text-white w-full rounded-xl">
               <PlusCircle className="mr-2 h-4 w-4" />
               Nova Coleta
@@ -451,6 +461,8 @@ const ListaColetas = () => {
           setEndDate={setEndDate}
           tipoColeta={tipoColeta}
           setTipoColeta={setTipoColeta}
+          statusColeta={statusColeta}
+          setStatusColeta={setStatusColeta}
         />
 
         <motion.div initial={{ opacity: 0, scale: 0.95 }} animate={{ opacity: 1, scale: 1 }} className="bg-white/10 backdrop-blur-sm rounded-xl">

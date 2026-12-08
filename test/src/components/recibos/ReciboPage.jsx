@@ -17,7 +17,7 @@ const ReciboPage = () => {
     const fetchData = async () => {
       if (!id) {
         toast({ title: 'Erro', description: 'ID do recibo não fornecido', variant: 'destructive' });
-        navigate('/app/coletas');
+        navigate('/test/coletas');
         return;
       }
 
@@ -85,7 +85,7 @@ const ReciboPage = () => {
           description: 'Não foi possível carregar o recibo', 
           variant: 'destructive' 
         });
-        navigate('/app/coletas');
+        navigate('/test/coletas');
       } finally {
         setLoading(false);
       }
@@ -106,7 +106,7 @@ const ReciboPage = () => {
   });
 
   const handleClose = () => {
-    navigate('/app/coletas');
+    navigate('/test/coletas');
   };
 
   if (loading) {

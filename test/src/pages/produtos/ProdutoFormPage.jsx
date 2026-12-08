@@ -65,7 +65,7 @@ const ProdutoFormPage = () => {
       });
     } catch (error) {
       toast({ title: 'Erro ao carregar produto', description: error.message, variant: 'destructive' });
-      navigate('/app/estoque/produtos');
+      navigate('/test/estoque/produtos');
     } finally {
       setLoading(false);
     }
@@ -139,7 +139,7 @@ const ProdutoFormPage = () => {
       });
 
       toast({ title: `Produto ${isEditing ? 'atualizado' : 'cadastrado'} com sucesso!` });
-      navigate('/app/estoque/produtos');
+      navigate('/test/estoque/produtos');
 
     } catch (error) {
       toast({ title: `Erro ao salvar produto`, description: error.message, variant: 'destructive' });
@@ -274,7 +274,7 @@ const ProdutoFormPage = () => {
               </div>
 
               <div className="flex justify-between items-center pt-6 md:col-span-2 lg:col-span-7">
-                <Button type="button" onClick={() => navigate('/app/estoque/produtos')} variant="outline" className="rounded-xl">
+                <Button type="button" onClick={() => navigate('/test/estoque/produtos')} variant="outline" className="rounded-xl">
                   <ArrowLeft className="w-5 h-5 mr-2" />
                   Voltar
                 </Button>

@@ -152,7 +152,7 @@ const MapaClientesPage = () => {
                                         }
                                     });
                                 } else {
-                                    navigate('/app/cadastro/clientes/novo', {
+                                    navigate('/test/cadastro/clientes/novo', {
                                         state: { latitude: lat.toString(), longitude: lng.toString() }
                                     });
                                 }
@@ -252,12 +252,12 @@ const MapaClientesPage = () => {
                     const btnGps = document.getElementById(`btn-gps-${cliente.id}`);
 
                     if (btnColeta) {
-                        btnColeta.onclick = () => navigate('/app/coletas/nova', {
+                        btnColeta.onclick = () => navigate('/test/coletas/nova', {
                             state: { preselectClienteId: cliente.id }
                         });
                     }
                     if (btnAgenda) {
-                        btnAgenda.onclick = () => navigate('/app/agenda', {
+                        btnAgenda.onclick = () => navigate('/test/agenda', {
                             state: {
                                 preselectClienteId: cliente.id,
                                 searchTerm: cliente.nome_fantasia || cliente.razao_social
@@ -297,9 +297,9 @@ const MapaClientesPage = () => {
                     className="bg-emerald-600 hover:bg-emerald-700 text-white gap-2 text-xs h-9"
                     onClick={() => {
                         if (userCoords) {
-                            navigate('/app/cadastro/clientes/novo', { state: { latitude: userCoords.lat.toString(), longitude: userCoords.lng.toString() } });
+                            navigate('/test/cadastro/clientes/novo', { state: { latitude: userCoords.lat.toString(), longitude: userCoords.lng.toString() } });
                         } else {
-                            navigate('/app/cadastro/clientes/novo');
+                            navigate('/test/cadastro/clientes/novo');
                         }
                     }}
                 >

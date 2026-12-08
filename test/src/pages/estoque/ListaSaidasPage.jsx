@@ -183,7 +183,7 @@ const ListaSaidasPage = () => {
             </h1>
             <p className="text-emerald-200/80 mt-1">Gerencie as saídas de produtos do estoque.</p>
           </div>
-          <Button onClick={() => navigate('/app/estoque/saidas/novo')} className="bg-emerald-600 hover:bg-emerald-700 text-white w-full sm:w-auto rounded-xl">
+          <Button onClick={() => navigate('/test/estoque/saidas/novo')} className="bg-emerald-600 hover:bg-emerald-700 text-white w-full sm:w-auto rounded-xl">
             <PlusCircle className="mr-2 h-4 w-4" /> Nova Saída
           </Button>
         </div>
@@ -266,7 +266,7 @@ const ListaSaidasPage = () => {
                                         size="icon"
                                         title="Editar Saída"
                                         className="text-yellow-400 hover:text-yellow-300 rounded-xl"
-                                        onClick={() => navigate(`/app/estoque/saidas/editar/${entry.id}`)}
+                                        onClick={() => navigate(`/test/estoque/saidas/editar/${entry.id}`)}
                                       >
                                         <Edit className="h-4 w-4" />
                                       </Button>

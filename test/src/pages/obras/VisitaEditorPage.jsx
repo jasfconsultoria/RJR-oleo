@@ -424,7 +424,7 @@ const VisitaEditorPage = () => {
                 obra_id: formData.obra_id,
                 visita_id: id 
             });
-            navigate('/app/obras/visitas');
+            navigate('/test/obras/visitas');
         } catch (error) {
             toast({ variant: "destructive", title: "Erro ao salvar", description: error.message });
         } finally {
@@ -457,7 +457,7 @@ const VisitaEditorPage = () => {
             <div className="h-[calc(100vh-100px)] flex flex-col space-y-4">
                 <div className="flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
                     <div className="flex items-center gap-4">
-                        <Button variant="outline" size="icon" onClick={() => navigate('/app/obras/visitas')}>
+                        <Button variant="outline" size="icon" onClick={() => navigate('/test/obras/visitas')}>
                             <ArrowLeft className="w-4 h-4" />
                         </Button>
                         <div>
@@ -586,7 +586,7 @@ const VisitaEditorPage = () => {
     return (
         <div className="space-y-6">
             <div className="flex items-center gap-4">
-                <Button variant="outline" size="icon" onClick={() => id ? navigate('/app/obras/visitas') : setViewMode('map')}>
+                <Button variant="outline" size="icon" onClick={() => id ? navigate('/test/obras/visitas') : setViewMode('map')}>
                     <ArrowLeft className="w-4 h-4" />
                 </Button>
                 <div>

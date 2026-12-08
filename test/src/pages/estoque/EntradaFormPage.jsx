@@ -156,7 +156,7 @@ const EntradaFormPage = () => {
       setIsClienteSelected(!!movimentacaoData.cliente_id);
     } catch (error) {
       toast({ title: 'Erro ao carregar movimentação', description: error.message, variant: 'destructive' });
-      navigate('/app/estoque/movimentacoes');
+      navigate('/test/estoque/movimentacoes');
     } finally {
       setLoading(false);
     }
@@ -402,7 +402,7 @@ const EntradaFormPage = () => {
 
       toast({ title: `Movimentação de ${formData.tipo} ${isEditing ? 'atualizada' : 'registrada'} com sucesso!` });
       clearSavedData();
-      navigate('/app/estoque/movimentacoes');
+      navigate('/test/estoque/movimentacoes');
 
     } catch (error) {
       toast({ title: `Erro ao salvar movimentação de ${formData.tipo}`, description: error.message, variant: 'destructive' });
@@ -543,7 +543,7 @@ const EntradaFormPage = () => {
               </div>
 
               <div className="flex justify-between items-center pt-6">
-                <Button type="button" onClick={() => navigate('/app/estoque/movimentacoes')} variant="outline" className="rounded-xl">
+                <Button type="button" onClick={() => navigate('/test/estoque/movimentacoes')} variant="outline" className="rounded-xl">
                   <ArrowLeft className="w-5 h-5 mr-2" />
                   Voltar
                 </Button>

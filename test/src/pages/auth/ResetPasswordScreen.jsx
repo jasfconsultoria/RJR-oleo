@@ -124,7 +124,7 @@ const ResetPasswordScreen = () => {
         
         // Aguarda um pouco antes de redirecionar
         setTimeout(() => {
-          navigate('/app/login');
+          navigate('/test/login');
         }, 2000);
       }
     } catch (error) {
@@ -164,7 +164,7 @@ const ResetPasswordScreen = () => {
             <p className="text-emerald-200 mb-6">
               O link de recuperação é inválido ou expirou.
             </p>
-            <Link to="/app/login">
+            <Link to="/test/login">
               <Button className="bg-emerald-600 hover:bg-emerald-700 text-white">
                 <ArrowLeft className="mr-2 h-4 w-4" /> Voltar para Login
               </Button>
@@ -188,7 +188,7 @@ const ResetPasswordScreen = () => {
           transition={{ duration: 0.5 }}
           className="w-full max-w-md bg-white/10 backdrop-blur-lg rounded-2xl p-8 shadow-2xl relative"
         >
-          <Link to="/app/login" className="absolute top-4 left-4">
+          <Link to="/test/login" className="absolute top-4 left-4">
             <Button variant="ghost" className="text-white hover:bg-white/20 rounded-xl">
               <ArrowLeft className="mr-2 h-4 w-4" /> Voltar
             </Button>

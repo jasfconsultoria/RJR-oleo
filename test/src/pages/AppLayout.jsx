@@ -84,39 +84,39 @@ const AppLayout = ({ children }) => {
   };
 
   const navItems = [
-    { to: '/app/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
+    { to: '/test/dashboard', icon: LayoutDashboard, label: 'Dashboard' },
     { 
       label: 'Cadastro', 
       icon: ClipboardList, // Using ClipboardList for Cadastro
       subItems: [
-        { to: '/app/cadastro/clientes', label: 'Clientes', icon: Users },
-        { to: '/app/cadastro/fornecedores', label: 'Fornecedores', icon: Users },
-        { to: '/app/cadastro/contratos', label: 'Contratos', icon: FileSignature },
+        { to: '/test/cadastro/clientes', label: 'Clientes', icon: Users },
+        { to: '/test/cadastro/fornecedores', label: 'Fornecedores', icon: Users },
+        { to: '/test/cadastro/contratos', label: 'Contratos', icon: FileSignature },
       ]
     },
     { 
       label: 'Financeiro', 
       icon: DollarSign, 
       subItems: [
-        { to: '/app/financeiro/credito', label: 'Crédito', icon: TrendingUp },
-        { to: '/app/financeiro/debito', label: 'Débito', icon: TrendingDown },
-        { to: '/app/financeiro/recibos', label: 'Recibos', icon: FileText },
-        { to: '/app/financeiro/movimentacoes', label: 'Movimentações', icon: ListChecks },
-        { to: '/app/centros-custo', label: 'Centro de Custos', icon: Tag },
+        { to: '/test/financeiro/credito', label: 'Crédito', icon: TrendingUp },
+        { to: '/test/financeiro/debito', label: 'Débito', icon: TrendingDown },
+        { to: '/test/financeiro/recibos', label: 'Recibos', icon: FileText },
+        { to: '/test/financeiro/movimentacoes', label: 'Movimentações', icon: ListChecks },
+        { to: '/test/centros-custo', label: 'Centro de Custos', icon: Tag },
       ]
     },
-    { to: '/app/coletas', icon: Truck, label: 'Coletas' },
-    { to: '/app/recipientes', icon: Box, label: 'Recipientes' },
-    { to: '/app/certificados', icon: FileText, label: 'Certificados', adminOnly: true },
+    { to: '/test/coletas', icon: Truck, label: 'Coletas' },
+    { to: '/test/recipientes', icon: Box, label: 'Recipientes' },
+    { to: '/test/certificados', icon: FileText, label: 'Certificados', adminOnly: true },
     { 
       label: 'Relatórios', 
       icon: BarChart2, 
       adminOnly: true,
       subItems: [
-        { to: '/app/relatorios/coletas', label: 'Coletas', icon: Truck },
-        { to: '/app/relatorios/financeiro', label: 'Financeiro', icon: DollarSign },
-        { to: '/app/relatorios/estoque', label: 'Estoque', icon: Warehouse },
-        { to: '/app/relatorios/recipientes', label: 'Recipientes', icon: Box },
+        { to: '/test/relatorios/coletas', label: 'Coletas', icon: Truck },
+        { to: '/test/relatorios/financeiro', label: 'Financeiro', icon: DollarSign },
+        { to: '/test/relatorios/estoque', label: 'Estoque', icon: Warehouse },
+        { to: '/test/relatorios/recipientes', label: 'Recipientes', icon: Box },
       ]
     },
     { 
@@ -124,18 +124,18 @@ const AppLayout = ({ children }) => {
       icon: Warehouse, 
       adminOnly: true,
       subItems: [
-        { to: '/app/estoque/produtos', label: 'Produtos', icon: Package },
-        { to: '/app/estoque/entradas', label: 'Entradas', icon: ArrowDownSquare },
-        { to: '/app/estoque/saidas', label: 'Saídas', icon: ArrowUpSquare },
-        { to: '/app/estoque/movimentacoes', label: 'Movimentações', icon: ListChecks },
-        { to: '/app/estoque/saldo', label: 'Saldo Atual', icon: Scale },
+        { to: '/test/estoque/produtos', label: 'Produtos', icon: Package },
+        { to: '/test/estoque/entradas', label: 'Entradas', icon: ArrowDownSquare },
+        { to: '/test/estoque/saidas', label: 'Saídas', icon: ArrowUpSquare },
+        { to: '/test/estoque/movimentacoes', label: 'Movimentações', icon: ListChecks },
+        { to: '/test/estoque/saldo', label: 'Saldo Atual', icon: Scale },
       ]
     },
-    { to: '/app/usuarios', icon: UserCog, label: 'Usuários', adminOnly: true },
-    { to: '/app/empresa', icon: Building, label: 'Empresa', adminOnly: true },
-    { to: '/app/logs', icon: BookText, label: 'Logs', adminOnly: true },
-    { to: '/app/sobre', icon: Info, label: 'Sobre' },
-    { to: '/app/versoes', icon: GitBranch, label: 'Versões' },
+    { to: '/test/usuarios', icon: UserCog, label: 'Usuários', adminOnly: true },
+    { to: '/test/empresa', icon: Building, label: 'Empresa', adminOnly: true },
+    { to: '/test/logs', icon: BookText, label: 'Logs', adminOnly: true },
+    { to: '/test/sobre', icon: Info, label: 'Sobre' },
+    { to: '/test/versoes', icon: GitBranch, label: 'Versões' },
   ];
 
   const sidebarVariants = {

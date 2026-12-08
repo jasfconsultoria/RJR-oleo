@@ -138,7 +138,7 @@ export function ColetaStep3({ data, onBack, onSave, onUpdate, clearSavedData, em
   const finishProcess = () => {
     setShowReciboDialog(false);
     clearSavedData();
-    navigate('/app/coletas');
+    navigate('/test/coletas');
   };
 
   return (

@@ -87,7 +87,7 @@ const UserManagementPage = () => {
 
   // Recarregar quando a localização muda (útil quando voltamos da página de edição)
   useEffect(() => {
-    if (empresa && location.pathname === '/app/usuarios') {
+    if (empresa && location.pathname === '/test/usuarios') {
       console.log('🔄 Página de usuários montada, recarregando dados...');
       fetchUsers();
     }
@@ -189,7 +189,7 @@ const UserManagementPage = () => {
             </h1>
             <p className="text-emerald-200/80 mt-1">Visualize e gerencie usuários cadastrados.</p>
           </div>
-          <Button onClick={() => navigate('/app/usuarios/novo')} className="bg-emerald-600 hover:bg-emerald-700 text-white w-full sm:w-auto">
+          <Button onClick={() => navigate('/test/usuarios/novo')} className="bg-emerald-600 hover:bg-emerald-700 text-white w-full sm:w-auto">
             <PlusCircle className="mr-2 h-4 w-4" /> Novo Usuário
           </Button>
         </motion.div>
@@ -253,7 +253,7 @@ const UserManagementPage = () => {
                       <Button variant="ghost" size="icon" onClick={() => handleOpenPermsDialog(user)} disabled={user.role === 'administrador'} title="Permissões">
                         <ShieldCheck className="h-4 w-4" />
                       </Button>
-                      <Button variant="ghost" size="icon" onClick={() => navigate(`/app/usuarios/editar/${user.id}`)} title="Editar">
+                      <Button variant="ghost" size="icon" onClick={() => navigate(`/test/usuarios/editar/${user.id}`)} title="Editar">
                         <Edit className="h-4 w-4" />
                       </Button>
                       <AlertDialog>

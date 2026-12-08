@@ -36,7 +36,7 @@ const UserFormPage = () => {
 
     if (error) {
       toast({ title: 'Erro ao carregar usuário', description: error.message, variant: 'destructive' });
-      navigate('/app/usuarios');
+      navigate('/test/usuarios');
       return;
     }
 
@@ -44,7 +44,7 @@ const UserFormPage = () => {
 
     if (!user) {
       toast({ title: 'Erro', description: 'Usuário não encontrado.', variant: 'destructive' });
-      navigate('/app/usuarios');
+      navigate('/test/usuarios');
     } else {
       setUserFormData({
         full_name: user.full_name || '',
@@ -289,7 +289,7 @@ const UserFormPage = () => {
       // Pequeno delay para garantir que o banco processou
       await new Promise(resolve => setTimeout(resolve, 500));
 
-      navigate('/app/usuarios');
+      navigate('/test/usuarios');
     }
     setLoading(false);
   };
@@ -341,7 +341,7 @@ const UserFormPage = () => {
               <CardFooter className="flex justify-between items-center pt-6 gap-4">
                 <Button
                   type="button"
-                  onClick={() => navigate('/app/usuarios')}
+                  onClick={() => navigate('/test/usuarios')}
                   variant="outline"
                   className="w-auto rounded-xl"
                 >

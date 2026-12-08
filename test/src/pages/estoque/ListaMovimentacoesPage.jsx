@@ -283,7 +283,7 @@ const ListaMovimentacoesPage = () => {
   };
 
   const getEditRoute = (mov) => {
-    return mov.tipo === 'entrada' ? `/app/estoque/entradas/editar/${mov.id}` : `/app/estoque/saidas/editar/${mov.id}`;
+    return mov.tipo === 'entrada' ? `/test/estoque/entradas/editar/${mov.id}` : `/test/estoque/saidas/editar/${mov.id}`;
   };
 
   const CustomTooltip = ({ active, payload, label }) => {
@@ -311,10 +311,10 @@ const ListaMovimentacoesPage = () => {
             <p className="text-emerald-200/80 mt-1">Visualize e gerencie todas as entradas e saídas do estoque.</p>
           </div>
           <div className="flex gap-2 flex-wrap justify-end w-full sm:w-auto">
-            <Button onClick={() => navigate('/app/estoque/entradas/novo')} className="bg-green-600 hover:bg-green-700 text-white w-full sm:w-auto rounded-xl">
+            <Button onClick={() => navigate('/test/estoque/entradas/novo')} className="bg-green-600 hover:bg-green-700 text-white w-full sm:w-auto rounded-xl">
               <PlusCircle className="mr-2 h-4 w-4" /> Nova Entrada
             </Button>
-            <Button onClick={() => navigate('/app/estoque/saidas/novo')} className="bg-red-600 hover:bg-red-700 text-white w-full sm:w-auto rounded-xl">
+            <Button onClick={() => navigate('/test/estoque/saidas/novo')} className="bg-red-600 hover:bg-red-700 text-white w-full sm:w-auto rounded-xl">
               <PlusCircle className="mr-2 h-4 w-4" /> Nova Saída
             </Button>
           </div>

@@ -148,7 +148,7 @@ const AppLayout = ({ children }) => {
   const handleLogout = async () => {
     const { error } = await signOut();
     if (!error) {
-      navigate('/app/login');
+      navigate('/test/login');
     } else {
       console.error('Logout error:', error);
     }
@@ -258,7 +258,7 @@ const AppLayout = ({ children }) => {
                   <div className="flex items-center justify-center gap-2 mb-0.5">
                     <div
                       className="cursor-pointer group flex items-center gap-1.5"
-                      onClick={() => navigate('/app/versoes')}
+                      onClick={() => navigate('/test/versoes')}
                     >
                       <span className="text-[10px] text-emerald-300/80 font-medium group-hover:text-white transition-colors">
                         Versão: <span className="font-bold text-emerald-300">v{latestVersion?.versao || '?.?.?'}</span>
@@ -330,7 +330,7 @@ const AppLayout = ({ children }) => {
 
                     <div className="flex flex-col items-center justify-center w-full pb-2">
                       <div className="flex items-center justify-center gap-2 mb-0.5">
-                        <div className="flex items-center gap-1.5" onClick={() => navigate('/app/versoes')}>
+                        <div className="flex items-center gap-1.5" onClick={() => navigate('/test/versoes')}>
                           <span className="text-[10px] text-emerald-300/80 font-medium">
                             Versão: <span className="font-bold text-emerald-300">v{latestVersion?.versao || '?.?.?'}</span>
                           </span>

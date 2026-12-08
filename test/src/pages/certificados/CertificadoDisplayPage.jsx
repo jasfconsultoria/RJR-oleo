@@ -138,7 +138,7 @@ const CertificadoDisplayPage = () => {
 
     } catch (error) {
       toast({ title: 'Erro ao carregar certificado', description: error.message, variant: 'destructive' });
-      navigate('/app/certificados');
+      navigate('/test/certificados');
     } finally {
       setLoading(false);
     }
@@ -163,7 +163,7 @@ const CertificadoDisplayPage = () => {
       </Helmet>
       <div className="max-w-6xl mx-auto p-4">
         <div className="flex justify-between items-center mb-6">
-          <Button variant="outline" onClick={() => navigate('/app/certificados')}>
+          <Button variant="outline" onClick={() => navigate('/test/certificados')}>
             <ArrowLeft className="mr-2 h-4 w-4" /> Voltar para a Lista
           </Button>
           <div className="flex gap-2">

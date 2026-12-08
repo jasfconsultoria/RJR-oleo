@@ -187,7 +187,7 @@ const ColetasTable = ({
                         <Button
                           variant="ghost"
                           size="icon"
-                          onClick={() => navigate(`/app/coletas/editar/${coleta.id}`)}
+                          onClick={() => navigate(`/test/coletas/editar/${coleta.id}`)}
                           title="Editar Coleta"
                           className="text-yellow-400 hover:text-yellow-300 rounded-xl"
                         >
