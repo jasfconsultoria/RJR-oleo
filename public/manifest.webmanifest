@@ -1,0 +1,31 @@
+{
+  "id": "/",
+  "name": "RJR Óleo - Coleta de óleo de fritura",
+  "short_name": "RJR Óleo",
+  "description": "Sistema de coleta e controle de óleo de fritura residual com rastreamento inteligente",
+  "lang": "pt-BR",
+  "dir": "ltr",
+  "start_url": "/",
+  "scope": "/",
+  "display": "standalone",
+  "display_override": ["standalone", "browser"],
+  "orientation": "portrait-primary",
+  "background_color": "#ffffff",
+  "theme_color": "#000000",
+  "prefer_related_applications": false,
+  "icons": [
+    {
+      "src": "/icons/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/icons/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ],
+  "categories": ["business", "logistics", "productivity"]
+}
