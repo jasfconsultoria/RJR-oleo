@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="description" content="RJR Óleo - Coleta de óleo de fritura residual" />
+    <title>RJR Óleo - Coleta de óleo de fritura</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #1a5f5b 0%, #2d8880 100%);
+            color: #fff;
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+        }
+
+        .container {
+            text-align: center;
+            padding: 2rem;
+            max-width: 800px;
+        }
+
+        .header-top {
+            position: absolute;
+            top: 2rem;
+            right: 2rem;
+        }
+
+        .btn-acessar {
+            background-color: #FFD700;
+            color: #1a5f5b;
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 25px;
+            font-weight: 600;
+            cursor: pointer;
+            font-size: 0.95rem;
+            text-decoration: none;
+            display: inline-block;
+            transition: all 0.3s ease;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.2);
+        }
+
+        .btn-acessar:hover {
+            background-color: #FFC700;
+            transform: translateY(-2px);
+            box-shadow: 0 6px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo {
+            font-size: 4rem;
+            font-weight: bold;
+            color: #FFD700;
+            margin-bottom: 1rem;
+            font-style: italic;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.3);
+        }
+
+        .logo-subtitle {
+            font-size: 0.9rem;
+            color: #A8D8D8;
+            margin-left: 1rem;
+            margin-bottom: 2rem;
+        }
+
+        .title {
+            font-size: 2rem;
+            font-weight: 600;
+            margin: 2rem 0;
+            letter-spacing: 2px;
+        }
+
+        .description {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #D0E8E8;
+            margin: 2rem 0;
+            max-width: 600px;
+            margin-left: auto;
+            margin-right: auto;
+        }
+
+        .footer {
+            position: absolute;
+            bottom: 2rem;
+            left: 0;
+            right: 0;
+            padding: 2rem;
+            border-top: 1px solid rgba(255, 255, 255, 0.1);
+            background: rgba(0, 0, 0, 0.1);
+        }
+
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 2rem;
+            align-items: center;
+        }
+
+        .footer-section {
+            text-align: left;
+        }
+
+        .footer-title {
+            font-weight: 600;
+            color: #FFD700;
+            margin-bottom: 0.5rem;
+            font-size: 0.9rem;
+        }
+
+        .footer-info {
+            font-size: 0.85rem;
+            color: #A8D8D8;
+            line-height: 1.6;
+        }
+
+        .footer-links {
+            text-align: center;
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .footer-links a {
+            color: #A8D8D8;
+            text-decoration: none;
+            font-size: 0.85rem;
+            transition: color 0.3s ease;
+        }
+
+        .footer-links a:hover {
+            color: #FFD700;
+        }
+
+        @media (max-width: 768px) {
+            .header-top {
+                position: static;
+                margin-bottom: 2rem;
+            }
+
+            .container {
+                padding: 1rem;
+            }
+
+            .logo {
+                font-size: 3rem;
+            }
+
+            .title {
+                font-size: 1.5rem;
+                letter-spacing: 1px;
+            }
+
+            .footer-content {
+                grid-template-columns: 1fr;
+                gap: 1rem;
+            }
+
+            .footer-section {
+                text-align: center;
+            }
+
+            .footer-info {
+                display: flex;
+                flex-direction: column;
+                gap: 0.3rem;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="header-top">
+        <a href="/app/" class="btn-acessar">🔑 Acessar Sistema</a>
+    </div>
+
+    <div class="container">
+        <div>
+            <div class="logo">
+                RJR
+                <div style="font-size: 2rem; margin-top: -0.5rem;">ÓLEO</div>
+            </div>
+            <div class="logo-subtitle">A SERVIÇO DO MEIO AMBIENTE</div>
+            <h1 class="title">COLETA DE ÓLEO DE FRITURA</h1>
+            
+            <p class="description">
+                A RJR Óleo é uma empresa especializada em coleta de óleo de fritura de origem animal e vegetal com operações nos estados do Pará, Tocantins e Maranhão.
+            </p>
+        </div>
+    </div>
+
+    <div class="footer">
+        <div class="footer-content">
+            <div class="footer-section">
+                <div class="footer-title">🛢️ DISK ÓLEO</div>
+                <div class="footer-info">
+                    <div>📱 (63) 99237-8989</div>
+                    <div>(Tocantins)</div>
+                </div>
+            </div>
+            <div class="footer-section">
+                <div class="footer-title">🛢️ DISK ÓLEO</div>
+                <div class="footer-info">
+                    <div>📱 (94) 99115-8989</div>
+                    <div>(Pará)</div>
+                </div>
+            </div>
+            <div class="footer-section">
+                <div class="footer-title">🛢️ DISK ÓLEO</div>
+                <div class="footer-info">
+                    <div>📱 (99) 99161-8989</div>
+                    <div>(Maranhão)</div>
+                </div>
+            </div>
+        </div>
+        <div class="footer-links">
+            <a href="#ajuda">📞 Ajuda</a>
+            <a href="#faq">❓ FAQ</a>
+            <a href="#sobre">ℹ️ Sobre</a>
+        </div>
+    </div>
+</body>
+</html>
