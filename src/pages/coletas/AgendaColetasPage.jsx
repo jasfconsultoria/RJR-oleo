@@ -78,17 +78,40 @@ const AgendaColetasPage = () => {
     const [mapInitialized, setMapInitialized] = useState(false);
     const markersLayerRef = useRef(null);
 
-    // Buscar clientes com dados de inteligência
+    // Buscar clientes com dados de inteligência - apenas os com contrato ativo
     const fetchClientes = useCallback(async () => {
         setLoading(true);
         try {
-            const { data, error } = await supabase
+            const today = new Date().toISOString().split('T')[0];
+            
+            // Buscar contratos ativos (status='Ativo' e data_fim >= hoje)
+            const { data: contratos, error: erroContratos } = await supabase
+                .from('contratos')
+                .select('cliente_id')
+                .eq('status', 'Ativo')
+                .gte('data_fim', today);
+            
+            if (erroContratos) throw erroContratos;
+            
+            // Extrair IDs únicos de clientes com contrato ativo
+            const clienteIdsAtivos = [...new Set(contratos?.map(c => c.cliente_id) || [])];
+            
+            // Se não houver contratos ativos, retornar lista vazia
+            if (clienteIdsAtivos.length === 0) {
+                setClientes([]);
+                setLoading(false);
+                return;
+            }
+            
+            // Buscar dados dos clientes que têm contrato ativo
+            const { data: clientesData, error: erroClientes } = await supabase
                 .from('clientes')
                 .select('*')
+                .in('id', clienteIdsAtivos)
                 .order('proxima_coleta_prevista', { ascending: true, nullsFirst: false });
 
-            if (error) throw error;
-            setClientes(data || []);
+            if (erroClientes) throw erroClientes;
+            setClientes(clientesData || []);
         } catch (error) {
             console.error('Erro ao buscar clientes:', error);
             toast({ variant: "destructive", title: "Erro ao carregar dados", description: error.message });
