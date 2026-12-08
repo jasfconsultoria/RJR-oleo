@@ -609,7 +609,7 @@ const ListaMovimentacoesFinanceiroPage = () => {
                     </tr>
                     {/* Linha de Saldos */}
                     <tr className="bg-white/5 font-bold">
-                      <td className="py-3 px-4">Saldo</td>
+                      <td className="py-3 px-4">Saldo Período</td>
                       <td className={`text-right py-3 px-4 font-semibold ${totalSaldoAnterior >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
                         R$ {formatNumber(totalSaldoAnterior)}
                       </td>
