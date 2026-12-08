@@ -6,13 +6,14 @@ import '@/index.css';
 import { AuthProvider } from '@/contexts/SupabaseAuthContext';
 import { ProfileProvider } from '@/contexts/ProfileContext';
 import { registerServiceWorker } from '@/shared/pwa/registerServiceWorker';
+import { getBasename } from '@/config/router';
 
 // Registrar Service Worker para habilitar PWA
 registerServiceWorker();
 
 ReactDOM.createRoot(document.getElementById('root')).render(
   <React.StrictMode>
-    <BrowserRouter>
+    <BrowserRouter basename={getBasename()}>
       <AuthProvider>
         <ProfileProvider>
           <AppWrapper />
