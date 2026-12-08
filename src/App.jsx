@@ -139,10 +139,10 @@ function App() {
   return (
     <>
       <Routes>
+        {/* Landing page na raiz */}
         <Route path="/" element={<LandingPage />} />
-        <Route path="/ajuda" element={<AjudaPage />} />
-        <Route path="/faq" element={<FaqPage />} />
-        <Route path="/sobre" element={<SobreSistemaPage />} />
+        
+        {/* Rotas públicas de assinatura e visualização */}
         <Route path="/certificado-view" element={<CertificadoViewPage />} />
         <Route path="/assinatura/recibo/:id" element={<AssinaturaReciboPage />} />
         <Route path="/recibo/publico/:id" element={<ReciboPublicoPage />} />
@@ -152,6 +152,8 @@ function App() {
         <Route path="/assinatura/:id" element={<AssinaturaPage />} />
         <Route path="/contrato-assinado/:id" element={<ContratoAssinadoPage />} />
         <Route path="/reset-password" element={<ResetPasswordScreen />} />
+        
+        {/* Rota de login */}
         <Route path="/app/login" element={!session ? <LoginScreen /> : <Navigate to="/app/dashboard" />} />
         <Route
           path="/app/*"
@@ -162,6 +164,12 @@ function App() {
                 <Suspense fallback={<div className="flex justify-center items-center h-64"><p className="text-white">Carregando...</p></div>}>
                   <Routes>
                     <Route path="dashboard" element={<DashboardPage />} />
+
+                    {/* Info Pages */}
+                    <Route path="ajuda" element={<AjudaPage />} />
+                    <Route path="faq" element={<FaqPage />} />
+                    <Route path="sobre" element={<SobreSistemaPage />} />
+                    <Route path="versoes" element={<VersoesPage />} />
 
                     {/* Coletas Route Group */}
                     <Route path="coletas">
@@ -191,9 +199,6 @@ function App() {
                       <Route path="contratos/renovar/:id" element={<RenovarContrato />} />
                       <Route path="contratos/editar/:id" element={<ContratoForm />} />
                     </Route>
-
-                    <Route path="sobre" element={<SobreSistemaPage />} />
-                    <Route path="versoes" element={<VersoesPage />} />
 
                     <Route path="certificados" element={<ProtectedRoute pathKey="certificados"><ListaCertificados /></ProtectedRoute>} />
                     <Route path="certificados/novo" element={<ProtectedRoute pathKey="certificados"><CertificadoPage /></ProtectedRoute>} />
