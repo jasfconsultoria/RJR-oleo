@@ -154,7 +154,7 @@ export function ColetaStep2({ data, onBack, onNext, onUpdate, empresaTimezone })
                 as={Input}
                 id="quantidade"
                 type="text"
-                value={data.quantidade_coletada}
+                value={String(data.quantidade_coletada || '')}
                 lazy={false}
                 onAccept={(value) => onUpdate({ quantidade_coletada: value })}
                 placeholder="Ex: 150,50"
@@ -186,7 +186,7 @@ export function ColetaStep2({ data, onBack, onNext, onUpdate, empresaTimezone })
                 as={Input}
                 id="percentual_rejeito"
                 type="text"
-                value={data.percentual_rejeito ?? '10,00'}
+                value={String(data.percentual_rejeito ?? '10,00')}
                 onAccept={(value) => onUpdate({ percentual_rejeito: value })}
                 placeholder="10,00"
                 inputMode="decimal"

@@ -43,6 +43,11 @@ const ListaMovimentacoesFinanceiroPage = () => {
   const [totalCredito, setTotalCredito] = useState(0);
   const [totalDebito, setTotalDebito] = useState(0);
   const [chartData, setChartData] = useState([]);
+  
+  // Período anterior
+  const [totalCreditoAnterior, setTotalCreditoAnterior] = useState(0);
+  const [totalDebitoAnterior, setTotalDebitoAnterior] = useState(0);
+  const [totalSaldoAnterior, setTotalSaldoAnterior] = useState(0);
 
   const pageSize = useMemo(() => empresa?.items_per_page || 25, [empresa]);
 
@@ -168,10 +173,6 @@ const ListaMovimentacoesFinanceiroPage = () => {
       return;
     }
 
-    const total = data.reduce((acc, mov) => {
-      return acc + (Number(mov.total_value) || 0);
-    }, 0);
-
     const credito = data.reduce((acc, mov) => {
       return mov.type === 'credito' ? acc + (Number(mov.total_value) || 0) : acc;
     }, 0);
@@ -180,9 +181,72 @@ const ListaMovimentacoesFinanceiroPage = () => {
       return mov.type === 'debito' ? acc + (Number(mov.total_value) || 0) : acc;
     }, 0);
 
-    setTotalValorPeriodo(total);
+    // Saldo = Crédito - Débito
+    const saldo = credito - debito;
+
     setTotalCredito(credito);
     setTotalDebito(debito);
+    setTotalValorPeriodo(saldo);
+    
+    // Buscar dados do período anterior
+    fetchPreviousPeriodData();
+  }, [debouncedFilters, empresa]);
+
+  const fetchPreviousPeriodData = useCallback(async () => {
+    if (!empresa || !debouncedFilters.startDate || !debouncedFilters.endDate) return;
+
+    // Calcular período anterior com mesma duração
+    const duration = debouncedFilters.endDate.getTime() - debouncedFilters.startDate.getTime();
+    const previousEndDate = new Date(debouncedFilters.startDate.getTime() - 1);
+    const previousStartDate = new Date(previousEndDate.getTime() - duration);
+
+    const clientJoin = debouncedFilters.clientSearchTerm ? '!inner' : '';
+
+    let query = supabase
+      .from('credito_debito')
+      .select(`
+        id,
+        total_value,
+        type
+      `);
+
+    if (debouncedFilters.searchTerm) {
+      query = query.or(`description.ilike.%${debouncedFilters.searchTerm}%,document_number.ilike.%${debouncedFilters.searchTerm}%`);
+    }
+
+    if (debouncedFilters.clientSearchTerm) {
+      const clientFilter = buildClienteSearchFilter(debouncedFilters.clientSearchTerm);
+      query = query.or(clientFilter, { foreignTable: 'clientes' });
+    }
+
+    query = query
+      .gte('issue_date', format(previousStartDate, 'yyyy-MM-dd'))
+      .lte('issue_date', format(previousEndDate, 'yyyy-MM-dd'));
+
+    if (debouncedFilters.type !== 'all') {
+      query = query.eq('type', debouncedFilters.type);
+    }
+
+    const { data, error } = await query;
+
+    if (error) {
+      console.error('Erro ao buscar dados do período anterior:', error);
+      return;
+    }
+
+    const creditoAnterior = (data || []).reduce((acc, mov) => {
+      return mov.type === 'credito' ? acc + (Number(mov.total_value) || 0) : acc;
+    }, 0);
+
+    const debitoAnterior = (data || []).reduce((acc, mov) => {
+      return mov.type === 'debito' ? acc + (Number(mov.total_value) || 0) : acc;
+    }, 0);
+
+    const saldoAnterior = creditoAnterior - debitoAnterior;
+
+    setTotalCreditoAnterior(creditoAnterior);
+    setTotalDebitoAnterior(debitoAnterior);
+    setTotalSaldoAnterior(saldoAnterior);
   }, [debouncedFilters, empresa]);
 
   const fetchChartData = useCallback(async () => {
@@ -503,6 +567,65 @@ const ListaMovimentacoesFinanceiroPage = () => {
           pageSize={pageSize}
           totalCount={totalCount}
         />
+
+        {/* Card de Comparação de Períodos */}
+        <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.1 }}>
+          <Card className="bg-white/10 backdrop-blur-sm border-white/10 text-white rounded-xl">
+            <CardHeader>
+              <CardTitle className="text-emerald-300">Comparação de Períodos</CardTitle>
+              <CardDescription className="text-gray-400">
+                Visão horizontal de créditos, débitos e saldos do período anterior versus período atual
+              </CardDescription>
+            </CardHeader>
+            <CardContent>
+              <div className="overflow-x-auto">
+                <table className="w-full">
+                  <thead>
+                    <tr className="border-b border-white/20">
+                      <th className="text-left py-3 px-4 font-semibold text-gray-300">Métrica</th>
+                      <th className="text-right py-3 px-4 font-semibold text-gray-300">Período Anterior</th>
+                      <th className="text-right py-3 px-4 font-semibold text-gray-300">Período Atual</th>
+                      <th className="text-right py-3 px-4 font-semibold text-gray-300">Variação</th>
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {/* Linha de Créditos */}
+                    <tr className="border-b border-white/10">
+                      <td className="py-3 px-4 font-medium">Créditos</td>
+                      <td className="text-right py-3 px-4 text-green-400">R$ {formatNumber(totalCreditoAnterior)}</td>
+                      <td className="text-right py-3 px-4 text-green-400">R$ {formatNumber(totalCredito)}</td>
+                      <td className={`text-right py-3 px-4 font-semibold ${totalCredito - totalCreditoAnterior >= 0 ? 'text-green-400' : 'text-red-400'}`}>
+                        {totalCredito - totalCreditoAnterior >= 0 ? '+' : ''} R$ {formatNumber(totalCredito - totalCreditoAnterior)}
+                      </td>
+                    </tr>
+                    {/* Linha de Débitos */}
+                    <tr className="border-b border-white/10">
+                      <td className="py-3 px-4 font-medium">Débitos</td>
+                      <td className="text-right py-3 px-4 text-red-400">R$ {formatNumber(totalDebitoAnterior)}</td>
+                      <td className="text-right py-3 px-4 text-red-400">R$ {formatNumber(totalDebito)}</td>
+                      <td className={`text-right py-3 px-4 font-semibold ${totalDebito - totalDebitoAnterior >= 0 ? 'text-red-400' : 'text-green-400'}`}>
+                        {totalDebito - totalDebitoAnterior >= 0 ? '+' : ''} R$ {formatNumber(totalDebito - totalDebitoAnterior)}
+                      </td>
+                    </tr>
+                    {/* Linha de Saldos */}
+                    <tr className="bg-white/5 font-bold">
+                      <td className="py-3 px-4">Saldo</td>
+                      <td className={`text-right py-3 px-4 font-semibold ${totalSaldoAnterior >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
+                        R$ {formatNumber(totalSaldoAnterior)}
+                      </td>
+                      <td className={`text-right py-3 px-4 font-semibold ${totalValorPeriodo >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
+                        R$ {formatNumber(totalValorPeriodo)}
+                      </td>
+                      <td className={`text-right py-3 px-4 font-bold ${totalValorPeriodo - totalSaldoAnterior >= 0 ? 'text-emerald-400' : 'text-red-400'}`}>
+                        {totalValorPeriodo - totalSaldoAnterior >= 0 ? '+' : ''} R$ {formatNumber(totalValorPeriodo - totalSaldoAnterior)}
+                      </td>
+                    </tr>
+                  </tbody>
+                </table>
+              </div>
+            </CardContent>
+          </Card>
+        </motion.div>
 
         {chartData.length > 0 && (
           <motion.div initial={{ opacity: 0, y: 20 }} animate={{ opacity: 1, y: 0 }} transition={{ delay: 0.2 }}>
