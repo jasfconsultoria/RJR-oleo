@@ -1,0 +1,583 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#073d32">
+  <meta name="description" content="Coleta responsável de óleo de fritura com rastreabilidade e certificado de destinação.">
+  <title>RJR Óleo | Coleta responsável e destinação comprovada</title>
+  <style>
+    :root {
+      --green-950: #062f27;
+      --green-900: #073d32;
+      --green-800: #0a5141;
+      --green-600: #168468;
+      --green-100: #dff4e9;
+      --gold: #f4bd35;
+      --cream: #f7f5ee;
+      --ink: #17342c;
+      --muted: #5d716b;
+      --white: #fff;
+      --border: rgba(7, 61, 50, .12);
+      --shadow: 0 20px 55px rgba(6, 47, 39, .12);
+    }
+    * { box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      color: var(--ink);
+      background: var(--white);
+    }
+    img { max-width: 100%; }
+    a { color: inherit; text-decoration: none; }
+    .container { width: min(1180px, calc(100% - 40px)); margin-inline: auto; }
+    .header {
+      position: absolute;
+      z-index: 20;
+      inset: 0 0 auto;
+      height: 92px;
+      display: flex;
+      align-items: center;
+      color: var(--white);
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; }
+    .brand img { width: 146px; height: 70px; object-fit: contain; }
+    .nav-links { display: flex; align-items: center; gap: 28px; font-size: 14px; font-weight: 700; }
+    .nav-links a:hover { color: var(--gold); }
+    .btn {
+      min-height: 48px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      border-radius: 999px;
+      padding: 12px 20px;
+      font-weight: 800;
+      border: 1px solid transparent;
+      transition: .2s ease;
+    }
+    .btn-gold { background: var(--gold); color: var(--green-950); box-shadow: 0 10px 30px rgba(244, 189, 53, .22); }
+    .btn-gold:hover { transform: translateY(-2px); background: #ffca45; }
+    .btn-outline { color: var(--white); border-color: rgba(255,255,255,.32); }
+    .hero {
+      min-height: 720px;
+      display: flex;
+      align-items: center;
+      padding: 130px 0 72px;
+      color: var(--white);
+      background:
+        radial-gradient(circle at 78% 24%, rgba(244,189,53,.16), transparent 22%),
+        linear-gradient(135deg, var(--green-950), var(--green-800));
+      overflow: hidden;
+    }
+    .hero-grid { display: grid; grid-template-columns: 1.08fr .92fr; align-items: center; gap: 60px; }
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 18px;
+      color: var(--gold);
+      text-transform: uppercase;
+      letter-spacing: .14em;
+      font-size: 12px;
+      font-weight: 900;
+    }
+    .eyebrow::before { content: ""; width: 34px; height: 2px; background: currentColor; }
+    h1, h2, h3, p { margin-top: 0; }
+    h1 { max-width: 720px; margin-bottom: 22px; font-size: clamp(48px, 6vw, 82px); line-height: .98; letter-spacing: -.055em; }
+    h1 span { color: var(--gold); }
+    .hero-copy { max-width: 620px; color: #d9ebe5; font-size: 19px; line-height: 1.65; }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 30px; }
+    .proof {
+      display: inline-flex;
+      align-items: center;
+      gap: 12px;
+      margin-top: 28px;
+      font-size: 13px;
+      color: #cce3db;
+    }
+    .proof-icon {
+      width: 44px; height: 44px; display: grid; place-items: center;
+      border-radius: 50%; border: 1px solid rgba(244,189,53,.5); color: var(--gold);
+    }
+    .hero-art { position: relative; min-height: 500px; display: grid; place-items: center; }
+    .orbit {
+      position: absolute; width: 430px; height: 430px; border-radius: 50%;
+      border: 1px solid rgba(255,255,255,.11);
+      box-shadow: 0 0 0 44px rgba(255,255,255,.025), 0 0 0 88px rgba(255,255,255,.018);
+    }
+    .certificate-card {
+      position: relative; z-index: 2; width: 340px; padding: 32px;
+      border: 1px solid rgba(255,255,255,.22); border-radius: 24px;
+      background: rgba(255,255,255,.96); color: var(--ink);
+      transform: rotate(2deg); box-shadow: 0 30px 70px rgba(0,0,0,.24);
+    }
+    .certificate-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 26px; }
+    .certificate-top img { width: 78px; height: 44px; object-fit: contain; }
+    .cert-seal { width: 62px; height: 62px; border: 2px solid var(--green-600); border-radius: 50%; display: grid; place-items: center; color: var(--green-600); font-weight: 900; text-align: center; font-size: 10px; }
+    .certificate-card h3 { font-size: 24px; margin-bottom: 6px; }
+    .certificate-card p { color: var(--muted); font-size: 13px; line-height: 1.5; }
+    .document-lines { margin-top: 20px; display: grid; gap: 10px; }
+    .document-lines span { height: 8px; border-radius: 20px; background: #edf1ee; }
+    .document-lines span:nth-child(2) { width: 78%; }
+    .document-lines span:nth-child(3) { width: 92%; }
+    .section { padding: 96px 0; }
+    .data-strip { background: var(--cream); border-bottom: 1px solid var(--border); }
+    .data-grid { display: grid; grid-template-columns: repeat(4, 1fr); }
+    .data-item { min-height: 150px; display: flex; flex-direction: column; justify-content: center; padding: 28px; border-right: 1px solid var(--border); }
+    .data-item:last-child { border-right: 0; }
+    .data-item strong { color: var(--green-800); font-size: clamp(30px, 4vw, 46px); line-height: 1; letter-spacing: -.04em; }
+    .data-item span { margin-top: 9px; color: var(--muted); font-size: 13px; font-weight: 800; text-transform: uppercase; letter-spacing: .08em; }
+    .presence { background: var(--white); }
+    .presence-grid { display: grid; grid-template-columns: 1.05fr .95fr; align-items: center; gap: 70px; }
+    .brazil-map { min-height: 560px; display: grid; place-items: center; border-radius: 28px; background: linear-gradient(145deg, #edf7f2, #dbece4); overflow: hidden; }
+    .brazil-map svg { width: 82%; max-height: 520px; }
+    .state-marker { fill: var(--gold); stroke: var(--white); stroke-width: 5; filter: drop-shadow(0 8px 12px rgba(7,61,50,.18)); }
+    .state-halo { fill: rgba(244,189,53,.28); stroke: rgba(244,189,53,.5); stroke-width: 2; }
+    .map-label { fill: var(--green-950); font-size: 24px; font-weight: 900; paint-order: stroke; stroke: white; stroke-width: 7px; stroke-linejoin: round; }
+    .state-bars { display: grid; gap: 18px; }
+    .state-bar { padding: 18px 18px 16px; border: 1px solid var(--border); border-radius: 16px; background: var(--white); }
+    .bar-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 12px; }
+    .bar-top strong { font-size: 17px; }
+    .bar-top span { color: var(--green-800); font-weight: 900; }
+    .bar-track { height: 10px; overflow: hidden; border-radius: 999px; background: #e6eee9; }
+    .bar-fill { height: 100%; border-radius: inherit; background: linear-gradient(90deg, var(--green-600), var(--gold)); }
+    .bar-meta { display: flex; justify-content: space-between; margin-top: 8px; color: var(--muted); font-size: 12px; }
+    .timeline { background: var(--cream); }
+    .timeline-grid { display: grid; grid-template-columns: repeat(3, 1fr); position: relative; gap: 24px; }
+    .timeline-grid::before { content: ""; position: absolute; left: 16.66%; right: 16.66%; top: 27px; height: 2px; background: #b9cfc5; }
+    .timeline-item { position: relative; z-index: 2; text-align: center; }
+    .timeline-dot { width: 54px; height: 54px; display: grid; place-items: center; margin: 0 auto 20px; border: 7px solid var(--cream); border-radius: 50%; background: var(--gold); color: var(--green-950); font-weight: 900; box-shadow: 0 0 0 1px rgba(7,61,50,.12); }
+    .timeline-item time { display: block; margin-bottom: 8px; color: var(--green-800); font-size: 13px; font-weight: 900; text-transform: uppercase; letter-spacing: .12em; }
+    .timeline-item h3 { margin-bottom: 8px; font-size: 20px; }
+    .timeline-item p { max-width: 290px; margin-inline: auto; color: var(--muted); line-height: 1.55; }
+    .operation-photo-section { padding: 0 0 96px; }
+    .operation-photo {
+      position: relative;
+      min-height: 520px;
+      overflow: hidden;
+      border-radius: 28px;
+      background: #dfece6;
+      box-shadow: var(--shadow);
+    }
+    .operation-photo img { width: 100%; height: 520px; display: block; object-fit: cover; object-position: center 55%; }
+    .operation-photo-caption {
+      position: absolute;
+      left: 28px;
+      bottom: 28px;
+      max-width: 360px;
+      padding: 20px 22px;
+      border: 1px solid rgba(255,255,255,.42);
+      border-radius: 18px;
+      background: rgba(6,47,39,.86);
+      color: var(--white);
+      backdrop-filter: blur(8px);
+    }
+    .operation-photo-caption strong { display: block; margin-bottom: 5px; font-size: 20px; }
+    .operation-photo-caption span { color: #d7e9e2; font-size: 13px; line-height: 1.5; }
+    .section-head { max-width: 680px; margin-bottom: 44px; }
+    .section-head.center { margin-inline: auto; text-align: center; }
+    .section-head h2 { margin-bottom: 16px; font-size: clamp(36px, 4vw, 54px); line-height: 1.05; letter-spacing: -.04em; }
+    .section-head p { color: var(--muted); font-size: 17px; line-height: 1.7; }
+    .risk { background: var(--cream); }
+    .risk-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+    .risk-card { min-height: 260px; padding: 32px; border: 1px solid var(--border); border-radius: 18px; background: var(--white); }
+    .number { width: 44px; height: 44px; display: grid; place-items: center; margin-bottom: 38px; border-radius: 50%; background: var(--green-100); color: var(--green-800); font-weight: 900; }
+    .risk-card h3 { font-size: 21px; }
+    .risk-card p { color: var(--muted); line-height: 1.65; }
+    .operation-grid { display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 70px; }
+    .feature-list { display: grid; gap: 14px; }
+    .feature { display: grid; grid-template-columns: 52px 1fr; gap: 16px; align-items: start; padding: 18px; border-radius: 16px; border: 1px solid var(--border); }
+    .feature-icon { width: 52px; height: 52px; display: grid; place-items: center; border-radius: 14px; background: var(--green-100); color: var(--green-800); font-weight: 900; }
+    .feature h3 { margin: 2px 0 5px; font-size: 17px; }
+    .feature p { margin: 0; color: var(--muted); line-height: 1.55; font-size: 14px; }
+    .visual-panel {
+      min-height: 500px; border-radius: 28px; padding: 38px;
+      display: flex; align-items: flex-end;
+      background: linear-gradient(155deg, #d5eadf 0%, #94c7b1 100%);
+      box-shadow: var(--shadow); overflow: hidden; position: relative;
+    }
+    .visual-panel::before { content: ""; position:absolute; width: 360px; height:360px; right:-70px; top:-80px; border: 65px solid rgba(255,255,255,.28); border-radius:50%; }
+    .drop { position: absolute; left: 44%; top: 21%; width: 115px; height: 145px; border-radius: 70% 30% 65% 35% / 68% 36% 64% 32%; background: var(--gold); transform: rotate(45deg); box-shadow: 0 28px 50px rgba(99,78,27,.18); }
+    .drop::after { content:""; position:absolute; inset:18px 22px; border:2px solid rgba(255,255,255,.42); border-radius:inherit; }
+    .visual-caption { position:relative; z-index:2; width: 270px; padding:20px; border-radius:16px; background:rgba(255,255,255,.92); box-shadow:var(--shadow); }
+    .visual-caption strong { display:block; font-size:20px; margin-bottom:4px; }
+    .visual-caption span { color:var(--muted); font-size:13px; }
+    .process { background: var(--green-950); color: var(--white); }
+    .process .section-head p { color: #bdd3cb; }
+    .steps { display: grid; grid-template-columns: repeat(5, 1fr); gap: 12px; }
+    .step { position: relative; min-height: 220px; padding: 24px 20px; border: 1px solid rgba(255,255,255,.11); border-radius: 18px; background: rgba(255,255,255,.055); }
+    .step:not(:last-child)::after { content:"→"; position:absolute; right:-12px; top:40px; z-index:2; color:var(--gold); }
+    .step b { display:block; margin-bottom:28px; color:var(--gold); font-size:13px; }
+    .step h3 { font-size:18px; }
+    .step p { color:#bdd3cb; line-height:1.55; font-size:14px; }
+    .certificate { background: var(--cream); }
+    .certificate-grid { display:grid; grid-template-columns: .9fr 1.1fr; align-items:center; gap:70px; }
+    .document-preview { position:relative; min-height:420px; display:grid; place-items:center; }
+    .document-sheet { width:min(420px, 100%); min-height:340px; padding:38px; border:1px solid #dfe6e2; border-radius:8px; background:white; box-shadow:var(--shadow); transform:rotate(-2deg); }
+    .document-sheet .stamp { width:84px; height:84px; display:grid; place-items:center; margin:28px auto 12px; border:3px solid var(--green-600); border-radius:50%; color:var(--green-600); font-weight:900; text-align:center; transform:rotate(-8deg); }
+    .document-sheet h3 { text-align:center; margin:10px 0 26px; }
+    .document-sheet .line { height:9px; margin:12px 0; border-radius:20px; background:#edf1ee; }
+    .document-sheet .line.short { width:68%; }
+    .benefits { display:grid; grid-template-columns:repeat(3,1fr); gap:14px; }
+    .benefit { padding:20px; border-left:3px solid var(--gold); background:#fff; }
+    .benefit strong { display:block; margin-bottom:6px; }
+    .benefit span { color:var(--muted); font-size:14px; line-height:1.5; }
+    .coverage-grid { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; }
+    .region { padding:28px; border-radius:18px; border:1px solid var(--border); }
+    .region small { color:var(--green-600); font-weight:900; text-transform:uppercase; letter-spacing:.12em; }
+    .region h3 { margin:10px 0 18px; font-size:24px; }
+    .region a { color:var(--green-800); font-weight:900; }
+    .contact-channels { display:grid; grid-template-columns:repeat(3,1fr); gap:18px; margin-top:18px; }
+    .contact-channel { padding:22px; border-radius:16px; background:var(--cream); }
+    .contact-channel strong { display:block; margin-bottom:7px; }
+    .contact-channel a { color:var(--green-800); }
+    .cta { padding:80px 0; color:white; background:linear-gradient(135deg,var(--green-800),var(--green-950)); }
+    .cta-inner { display:flex; justify-content:space-between; align-items:center; gap:30px; }
+    .cta h2 { max-width:700px; margin:0; font-size:clamp(36px,5vw,58px); line-height:1.05; letter-spacing:-.04em; }
+    .footer { padding:34px 0; background:#05251f; color:#bcd1ca; }
+    .footer-inner { display:flex; align-items:center; justify-content:space-between; gap:20px; font-size:13px; }
+    .footer img { width:118px; height:52px; object-fit:contain; }
+    @media (max-width: 980px) {
+      .nav-links a:not(.btn) { display:none; }
+      .hero { min-height:auto; }
+      .hero-grid, .operation-grid, .certificate-grid { grid-template-columns:1fr; }
+      .presence-grid { grid-template-columns:1fr; }
+      .data-grid { grid-template-columns:repeat(2,1fr); }
+      .data-item:nth-child(2) { border-right:0; }
+      .data-item:nth-child(-n+2) { border-bottom:1px solid var(--border); }
+      .hero-art { min-height:420px; }
+      .orbit { width:360px;height:360px; }
+      .steps { grid-template-columns:repeat(2,1fr); }
+      .step:last-child { grid-column:span 2; }
+    }
+    @media (max-width: 680px) {
+      .container { width:min(100% - 28px,1180px); }
+      .header { height:78px; }
+      .brand img { width:112px; height:54px; }
+      .nav-links .btn { min-height:42px; padding:10px 13px; font-size:13px; }
+      .hero { padding:110px 0 52px; }
+      .hero-grid { gap:24px; }
+      h1 { font-size:48px; }
+      .hero-copy { font-size:16px; }
+      .hero-actions { display:grid; }
+      .hero-art { min-height:360px; }
+      .orbit { width:300px;height:300px; }
+      .certificate-card { width:min(310px,90%); }
+      .section { padding:68px 0; }
+      .section-head h2 { font-size:38px; }
+      .risk-grid, .benefits, .coverage-grid, .contact-channels { grid-template-columns:1fr; }
+      .data-grid, .timeline-grid { grid-template-columns:1fr; }
+      .data-item { border-right:0; border-bottom:1px solid var(--border); }
+      .data-item:last-child { border-bottom:0; }
+      .brazil-map { min-height:420px; }
+      .operation-photo-section { padding-bottom:68px; }
+      .operation-photo, .operation-photo img { min-height:380px; height:380px; }
+      .operation-photo-caption { left:16px; right:16px; bottom:16px; max-width:none; }
+      .timeline-grid::before { left:27px; right:auto; top:30px; bottom:30px; width:2px; height:auto; }
+      .timeline-item { display:grid; grid-template-columns:54px 1fr; column-gap:16px; text-align:left; }
+      .timeline-dot { grid-row:1/4; margin:0; }
+      .timeline-item time { margin-bottom:4px; }
+      .timeline-item p { margin:0; }
+      .operation-grid { gap:36px; }
+      .visual-panel { min-height:390px; }
+      .steps { grid-template-columns:1fr; }
+      .step:last-child { grid-column:auto; }
+      .step:not(:last-child)::after { content:"↓"; right:24px; top:auto; bottom:-18px; }
+      .certificate-grid { gap:30px; }
+      .cta-inner, .footer-inner { flex-direction:column; align-items:flex-start; }
+      .cta h2 { font-size:40px; }
+    }
+  </style>
+</head>
+<body>
+  <header class="header">
+    <nav class="nav container" aria-label="Principal">
+      <a class="brand" href="#" aria-label="RJR Óleo"><img src="../public/rjr-oleo-logo.png" alt="RJR Óleo"></a>
+      <div class="nav-links">
+        <a href="#como-funciona">Como funciona</a>
+        <a href="#destinacao">Destinação</a>
+        <a href="#contato">Contato</a>
+        <a class="btn btn-gold" href="https://wa.me/5594991158989" target="_blank" rel="noopener">Solicitar coleta</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">Coleta responsável</div>
+          <h1>Coleta responsável.<br><span>Destinação comprovada.</span></h1>
+          <p class="hero-copy">Coleta de óleo de fritura de origem animal e vegetal para empresas no Pará, Tocantins e Maranhão — com organização operacional e rastreabilidade documental.</p>
+          <div class="hero-actions">
+            <a class="btn btn-gold" href="https://wa.me/5594991158989" target="_blank" rel="noopener">Agendar uma coleta</a>
+            <a class="btn btn-outline" href="#como-funciona">Conhecer o processo</a>
+          </div>
+          <div class="proof">
+            <div class="proof-icon">✓</div>
+            <span><strong>Comprovação documental</strong><br>destinação conforme as exigências aplicáveis</span>
+          </div>
+        </div>
+        <div class="hero-art" aria-label="Ilustração de certificado de destinação">
+          <div class="orbit"></div>
+          <div class="certificate-card">
+            <div class="certificate-top">
+              <img src="../public/rjr-oleo-logo.png" alt="RJR Óleo">
+              <div class="cert-seal">DESTINAÇÃO<br>COMPROVADA</div>
+            </div>
+            <h3>Certificado de Destinação</h3>
+            <p>Documento emitido por empresa credenciada junto aos órgãos competentes aplicáveis.</p>
+            <div class="document-lines"><span></span><span></span><span></span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="data-strip" aria-label="Indicadores de coletas em 2026">
+      <div class="container data-grid">
+        <div class="data-item"><strong>53.693 kg</strong><span>óleo coletado em 2026</span></div>
+        <div class="data-item"><strong>463</strong><span>coletas registradas</span></div>
+        <div class="data-item"><strong>3</strong><span>estados atendidos</span></div>
+        <div class="data-item"><strong>80%</strong><span>do volume em Tocantins</span></div>
+      </div>
+    </section>
+
+    <section class="section risk">
+      <div class="container">
+        <div class="section-head center">
+          <div class="eyebrow" style="justify-content:center">Descarte correto</div>
+          <h2>O descarte incorreto custa para todos.</h2>
+          <p>Levar o óleo usado diretamente para a pia ou para o lixo comum transforma um resíduo reciclável em risco ambiental e operacional.</p>
+        </div>
+        <div class="risk-grid">
+          <article class="risk-card"><div class="number">01</div><h3>Impacto na rede de esgoto</h3><p>O óleo pode aderir a tubulações e contribuir para obstruções, transbordamentos e sobrecarga no sistema de tratamento.</p></article>
+          <article class="risk-card"><div class="number">02</div><h3>Contaminação ambiental</h3><p>Descartado sem controle, o óleo pode atingir solo e corpos d'água, afetando ecossistemas e recursos naturais.</p></article>
+          <article class="risk-card"><div class="number">03</div><h3>Gestão mais segura</h3><p>A coleta programada organiza o volume gerado, reduz riscos operacionais e cria uma trilha clara de destino.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" aria-labelledby="institutional-title">
+      <div class="container operation-grid">
+        <div>
+          <div class="section-head">
+            <div class="eyebrow">Quem somos</div>
+            <h2 id="institutional-title">Responsabilidade desde o primeiro estudo de campo.</h2>
+            <p>Nascemos em 2019, em Palmas-TO, durante um estudo de campo que revelou a necessidade de uma empresa especializada na coleta de óleo de fritura usado de origem animal e vegetal.</p>
+          </div>
+          <div class="feature-list">
+            <article class="feature"><div class="feature-icon">MV</div><div><h3>Missão</h3><p>Criar nos clientes uma cultura consciente e permanente de descarte adequado, contribuindo para um mundo mais sustentável.</p></div></article>
+            <article class="feature"><div class="feature-icon">VS</div><div><h3>Visão</h3><p>Ser referência no segmento de coleta de óleo de fritura.</p></div></article>
+            <article class="feature"><div class="feature-icon">VL</div><div><h3>Valores</h3><p>Compromisso, responsabilidade e transparência.</p></div></article>
+          </div>
+        </div>
+        <div class="visual-panel">
+          <div class="drop"></div>
+          <div class="visual-caption"><strong>Atendimento com excelência</strong><span>Recipientes adequados, coleta agendada e documentação digital.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section risk" aria-labelledby="audience-title">
+      <div class="container">
+        <div class="section-head center">
+          <div class="eyebrow" style="justify-content:center">Quem atendemos</div>
+          <h2 id="audience-title">Uma solução para diferentes formas de gerar óleo usado.</h2>
+        </div>
+        <div class="risk-grid">
+          <article class="risk-card"><div class="number">01</div><h3>Empresas</h3><p>Cadastro, visita da RJR Óleo, instruções e fornecimento do recipiente adequado para armazenamento seguro.</p></article>
+          <article class="risk-card"><div class="number">02</div><h3>Residências e condomínios</h3><p>Orientação para armazenar o óleo frio em recipiente de plástico, em 10 litros para residências ou em ponto coletivo em condomínios.</p></article>
+          <article class="risk-card"><div class="number">03</div><h3>Órgãos públicos</h3><p>Coleta programada, cadastro, instruções de armazenamento e documentação da prestação de serviços.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="como-funciona">
+      <div class="container operation-grid">
+        <div>
+          <div class="section-head">
+            <div class="eyebrow">Nossa operação</div>
+            <h2>Uma rotina simples para a sua empresa.</h2>
+            <p>A RJR Óleo conecta coleta, organização operacional e documentação em um fluxo pensado para estabelecimentos comerciais e industriais.</p>
+          </div>
+          <div class="feature-list">
+            <article class="feature"><div class="feature-icon">CO</div><div><h3>Coleta especializada</h3><p>Atendimento para óleo de fritura de origem animal e vegetal.</p></div></article>
+            <article class="feature"><div class="feature-icon">RT</div><div><h3>Planejamento de rotas</h3><p>Organização das retiradas conforme a necessidade e a região atendida.</p></div></article>
+            <article class="feature"><div class="feature-icon">RS</div><div><h3>Rastreabilidade</h3><p>Registro das operações e documentos de comprovação.</p></div></article>
+            <article class="feature"><div class="feature-icon">CP</div><div><h3>Contratos e documentos digitais</h3><p>Contratos de prestação, recibo de cada coleta e certificado das coletas realizadas a cada três meses.</p></div></article>
+          </div>
+        </div>
+        <div class="visual-panel">
+          <div class="drop"></div>
+          <div class="visual-caption"><strong>Da cozinha ao destino correto</strong><span>Coleta organizada, registro claro e encaminhamento responsável.</span></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section process">
+      <div class="container">
+        <div class="section-head">
+          <div class="eyebrow">Como funciona</div>
+          <h2>Cinco etapas. Uma operação rastreável.</h2>
+          <p>Os prazos de coleta são ajustados para atendimento semanal, quinzenal ou mensal.</p>
+        </div>
+        <div class="steps">
+          <article class="step"><b>01</b><h3>Contato</h3><p>Identificamos sua necessidade e a região de atendimento.</p></article>
+          <article class="step"><b>02</b><h3>Programação</h3><p>A coleta é organizada conforme volume e rotina da empresa.</p></article>
+          <article class="step"><b>03</b><h3>Retirada</h3><p>O óleo é retirado de forma segura e registrada no sistema.</p></article>
+          <article class="step"><b>04</b><h3>Destinação</h3><p>O material é encaminhado para tratamento ou destinação adequada.</p></article>
+          <article class="step"><b>05</b><h3>Comprovação</h3><p>A documentação confirma a destinação realizada.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="operation-photo-section" aria-label="Operação real de coleta">
+      <div class="container">
+        <div class="operation-photo">
+          <img src="./rjr-oleo-operacao-fotorealista.png" alt="Equipe operacional realizando coleta segura de óleo em tambores próximos a caminhão de transporte">
+          <div class="operation-photo-caption">
+            <strong>Coleta organizada em campo</strong>
+            <span>Armazenamento em tambores, equipe equipada e transporte preparado para destinação adequada.</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section presence" aria-labelledby="presence-title">
+      <div class="container presence-grid">
+        <div class="brazil-map" aria-label="Mapa do Brasil destacando Pará, Tocantins e Maranhão">
+          <svg viewBox="0 0 520 560" role="img" aria-label="Presença da RJR Óleo no Brasil">
+            <path d="M170 75 L218 48 L282 58 L330 78 L372 112 L414 158 L429 215 L402 258 L420 306 L397 352 L364 390 L338 438 L292 492 L246 518 L206 482 L180 432 L145 402 L118 350 L92 302 L62 262 L78 208 L112 176 L132 130 Z"
+                  fill="#d3e8de" stroke="#fff" stroke-width="12"/>
+            <circle class="state-halo" cx="300" cy="170" r="34"/>
+            <circle class="state-marker" cx="300" cy="170" r="13"/>
+            <text class="map-label" x="323" y="163">PA</text>
+            <circle class="state-halo" cx="330" cy="288" r="34"/>
+            <circle class="state-marker" cx="330" cy="288" r="13"/>
+            <text class="map-label" x="353" y="281">TO</text>
+            <circle class="state-halo" cx="340" cy="210" r="34"/>
+            <circle class="state-marker" cx="340" cy="210" r="13"/>
+            <text class="map-label" x="363" y="203">MA</text>
+          </svg>
+        </div>
+        <div>
+          <div class="section-head" id="presence-title">
+            <div class="eyebrow">Presença no Brasil</div>
+            <h2>Atuação em três estados brasileiros.</h2>
+            <p>Dados consolidados das coletas registradas no banco de produção em 2026, com corte em 8 de dezembro de 2026.</p>
+          </div>
+          <div class="state-bars">
+            <article class="state-bar">
+              <div class="bar-top"><strong>Tocantins</strong><span>43.199,85 kg</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:100%"></div></div>
+              <div class="bar-meta"><span>381 coletas</span><span>80,45%</span></div>
+            </article>
+            <article class="state-bar">
+              <div class="bar-top"><strong>Pará</strong><span>9.386,40 kg</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:21.73%"></div></div>
+              <div class="bar-meta"><span>77 coletas</span><span>17,48%</span></div>
+            </article>
+            <article class="state-bar">
+              <div class="bar-top"><strong>Maranhão</strong><span>1.106,85 kg</span></div>
+              <div class="bar-track"><div class="bar-fill" style="width:2.56%"></div></div>
+              <div class="bar-meta"><span>5 coletas</span><span>2,06%</span></div>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section timeline" aria-labelledby="timeline-title">
+      <div class="container">
+        <div class="section-head center">
+          <div class="eyebrow" style="justify-content:center">Linha do tempo conhecida</div>
+          <h2 id="timeline-title">A operação de 2026 em números.</h2>
+          <p>Marcos confirmados pelos registros disponíveis em produção. Informações anteriores à base consultada não foram inferidas.</p>
+        </div>
+        <div class="timeline-grid">
+          <article class="timeline-item">
+            <div class="timeline-dot">2019</div>
+            <time datetime="2019">Palmas - TO</time>
+            <h3>O início da RJR Óleo</h3>
+            <p>Nascemos em Palmas em meio a um estudo de campo sobre a necessidade da coleta especializada.</p>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-dot">3</div>
+            <time datetime="2026">Presença regional</time>
+            <h3>Pará, Tocantins e Maranhão</h3>
+            <p>Três estados com coletas confirmadas no relatório de produção em 2026.</p>
+          </article>
+          <article class="timeline-item">
+            <div class="timeline-dot">53 t</div>
+            <time datetime="2026">Volume acumulado</time>
+            <h3>53.693,10 kg coletados</h3>
+            <p>Resultado consolidado em 2026 até a última coleta disponível no sistema.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section certificate" id="destinacao">
+      <div class="container certificate-grid">
+        <div class="document-preview">
+          <div class="document-sheet">
+            <div class="stamp">DESTINAÇÃO<br>CORRETA</div>
+            <h3>Certificado de Destinação</h3>
+            <div class="line"></div><div class="line short"></div><div class="line"></div><div class="line short"></div>
+          </div>
+        </div>
+        <div>
+          <div class="section-head">
+            <div class="eyebrow">Comprovação documental</div>
+            <h2>Não basta coletar. É preciso comprovar.</h2>
+            <p>Ao final da operação, o óleo pode ter sua destinação documentada por meio de certificado emitido por empresa credenciada junto aos órgãos competentes aplicáveis.</p>
+          </div>
+          <div class="benefits">
+            <div class="benefit"><strong>Controle interno</strong><span>Organize registros ambientais e operacionais.</span></div>
+            <div class="benefit"><strong>Auditorias</strong><span>Disponibilize documentação para validações e prestadores.</span></div>
+            <div class="benefit"><strong>Responsabilidade</strong><span>Comunique compromisso real com o descarte correto.</span></div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="contato">
+      <div class="container">
+        <div class="section-head center">
+          <div class="eyebrow" style="justify-content:center">Atendimento regional</div>
+          <h2>Fale com a RJR Óleo na sua região.</h2>
+        </div>
+        <div class="coverage-grid">
+          <article class="region"><small>Região Norte</small><h3>Pará</h3><a href="https://wa.me/5594991158989" target="_blank" rel="noopener">(94) 99115-8989</a></article>
+          <article class="region"><small>Região Norte</small><h3>Tocantins</h3><a href="https://wa.me/5563992378989" target="_blank" rel="noopener">(63) 99237-8989</a></article>
+          <article class="region"><small>Região Nordeste</small><h3>Maranhão</h3><a href="https://wa.me/5599991618989" target="_blank" rel="noopener">(99) 99161-8989</a></article>
+        </div>
+        <div class="contact-channels">
+          <div class="contact-channel"><strong>Atendimento em Palmas</strong><a href="tel:+5563992420632">(63) 99242-0632</a></div>
+          <div class="contact-channel"><strong>Financeiro</strong><a href="tel:+5563992226353">(63) 99222-6353</a></div>
+          <div class="contact-channel"><strong>Contato digital</strong><a href="mailto:rjroleo2019@gmail.com">rjroleo2019@gmail.com</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta">
+      <div class="container cta-inner">
+        <h2>Vamos organizar a coleta da sua empresa?</h2>
+        <a class="btn btn-gold" href="https://wa.me/5594991158989" target="_blank" rel="noopener">Falar pelo WhatsApp</a>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="container footer-inner">
+      <img src="../public/rjr-oleo-logo.png" alt="RJR Óleo">
+      <span>Coleta responsável de óleo de fritura — Pará, Tocantins e Maranhão.</span>
+      <span>Instagram: @rjroleo · Facebook: RJR Óleo</span>
+      <span>© <span id="year"></span> RJR Óleo</span>
+    </div>
+  </footer>
+  <script>document.getElementById("year").textContent = new Date().getFullYear();</script>
+</body>
+</html>

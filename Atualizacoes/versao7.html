@@ -1,0 +1,337 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#103B2B">
+  <meta name="description" content="A RJR Óleo realiza coleta responsável de óleo de cozinha usado no Tocantins, Pará e Maranhão.">
+  <meta property="og:title" content="RJR Óleo | Seu óleo usado tem um novo caminho">
+  <meta property="og:description" content="Coleta responsável e destinação comprovada no Tocantins, Pará e Maranhão.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="https://images.unsplash.com/photo-1612145342813-849b0c3e7f71?auto=format&fit=crop&w=1200&q=85">
+  <title>RJR Óleo | Coleta responsável de óleo usado</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@600;700;800&display=swap" rel="stylesheet">
+  <style>
+    :root{
+      --forest:#103B2B;--green:#174D38;--lime:#B9E879;--mint:#D9F4AE;
+      --cream:#F5F7F1;--white:#FFFFFF;--ink:#17251E;--muted:#65736B;
+      --line:#DFE7DF;--shadow:0 24px 70px rgba(16,59,43,.13);
+    }
+    *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:82px}
+    body{margin:0;font-family:"DM Sans",Arial,sans-serif;color:var(--ink);background:var(--white)}
+    body.menu-open{overflow:hidden}img{max-width:100%;display:block}a{text-decoration:none;color:inherit}
+    button,summary,input,select,textarea{font:inherit}h1,h2,h3,p{margin-top:0}
+    h1,h2,h3{font-family:"Manrope",sans-serif}.wrap{width:min(1180px,calc(100% - 44px));margin-inline:auto}
+    .eyebrow{display:flex;align-items:center;gap:10px;color:var(--green);font-size:12px;font-weight:800;text-transform:uppercase;letter-spacing:.15em}
+    .eyebrow::before{content:"";width:32px;height:2px;background:#91C94F}
+    .eyebrow.light{color:var(--lime)}.eyebrow.light::before{background:var(--lime)}
+    .btn{min-height:54px;display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:14px 22px;border:1px solid transparent;border-radius:999px;font-size:14px;font-weight:800;transition:.25s ease;cursor:pointer}
+    .btn:hover{transform:translateY(-3px)}.btn-primary{background:var(--lime);color:var(--forest);box-shadow:0 14px 32px rgba(185,232,121,.16)}
+    .btn-primary:hover{background:#CAF39A}.btn-outline{border-color:rgba(255,255,255,.38);color:white}.btn-dark{background:var(--forest);color:white}.btn-dark:hover{background:var(--green)}
+    .header{height:86px;position:absolute;z-index:30;inset:0 0 auto;color:white}
+    .nav{height:86px;display:flex;align-items:center;justify-content:space-between}.brand img{width:152px;height:66px;object-fit:contain}
+    .nav-links{display:flex;align-items:center;gap:24px;font-size:13px;font-weight:700}.nav-links>a:not(.btn):hover{color:var(--mint)}.nav-links .btn{min-height:44px;padding:10px 17px}
+    .menu-toggle{display:none}.hero{min-height:760px;position:relative;display:flex;align-items:center;overflow:hidden;background:var(--forest);color:white}
+    .hero-bg{position:absolute;inset:0;background:linear-gradient(90deg,rgba(9,48,34,.98) 0%,rgba(9,48,34,.78) 48%,rgba(9,48,34,.10) 100%),url("./assets-v3/natureza-rio-brasil.jpg") center 52%/cover;transform:scale(1.04);animation:heroZoom 18s ease-in-out infinite alternate}
+    @keyframes heroZoom{to{transform:scale(1.10)}}
+    .hero::before{content:"";position:absolute;z-index:2;width:500px;height:500px;right:-220px;bottom:-330px;border:1px solid rgba(217,244,174,.20);border-radius:50%;box-shadow:0 0 0 60px rgba(217,244,174,.025),0 0 0 120px rgba(217,244,174,.018)}
+    .hero-content{position:relative;z-index:3;padding:145px 0 90px}.hero-copy{max-width:760px}.hero h1{margin:20px 0 22px;font-size:clamp(52px,7vw,88px);line-height:.96;letter-spacing:-.065em}
+    .hero h1 span{color:var(--lime)}.hero-lead{max-width:650px;color:#d8e7df;font-size:18px;line-height:1.72}.hero-actions{display:flex;flex-wrap:wrap;gap:12px;margin-top:32px}
+    .hero-meta{display:flex;align-items:center;gap:12px;margin-top:32px;color:#cfdfd7;font-size:13px}.meta-dot{width:9px;height:9px;border-radius:50%;background:var(--lime);box-shadow:0 0 0 7px rgba(185,232,121,.10)}
+    .floating-circle{position:absolute;z-index:4;right:7%;top:43%;width:150px;height:150px;border:1px solid rgba(217,244,174,.32);border-radius:50%;display:grid;place-items:center;color:var(--mint);font-size:11px;text-align:center;text-transform:uppercase;letter-spacing:.12em;animation:float 5s ease-in-out infinite}
+    @keyframes float{50%{transform:translateY(-12px)}}
+    .differentials{background:white;border-bottom:1px solid var(--line)}.diff-grid{display:grid;grid-template-columns:repeat(4,1fr)}
+    .diff{min-height:142px;display:flex;align-items:center;gap:14px;padding:24px;border-right:1px solid var(--line)}.diff:last-child{border-right:0}
+    .diff-icon{width:48px;height:48px;flex:0 0 48px;display:grid;place-items:center;border-radius:15px;background:var(--cream);color:var(--green)}
+    .diff-icon svg{width:24px;height:24px}.diff strong{display:block;font-size:14px}.diff span{display:block;margin-top:4px;color:var(--muted);font-size:11px}
+    .section{padding:110px 0}.soft{background:var(--cream)}.section-head{display:flex;align-items:end;justify-content:space-between;gap:40px;margin-bottom:48px}
+    .section-head h2{max-width:760px;margin:16px 0 0;font-size:clamp(40px,5vw,62px);line-height:1.03;letter-spacing:-.055em}.section-head p{max-width:380px;margin:0;color:var(--muted);line-height:1.7}
+    .audiences{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}.audience{min-height:390px;position:relative;overflow:hidden;border-radius:20px;background:var(--forest);color:white}
+    .audience img{width:100%;height:100%;object-fit:cover;opacity:.82;transition:.55s ease}.audience:nth-child(2),.audience:nth-child(5){margin-top:28px}
+    .audience:hover img{transform:scale(1.07);opacity:.66}.audience::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(9,48,34,.94),rgba(9,48,34,.05) 74%)}
+    .audience-copy{position:absolute;z-index:2;left:24px;right:24px;bottom:24px}.audience-copy small{color:var(--mint);font-weight:800}.audience-copy h3{margin:8px 0 7px;font-size:21px}.audience-copy p{margin:0;color:#d7e5df;font-size:13px;line-height:1.55}
+    .dark{background:var(--forest);color:white}.dark .section-head h2{color:white}.dark .section-head p{color:#BDD1C8}.dark .eyebrow{color:var(--lime)}.dark .eyebrow::before{background:var(--lime)}
+    .steps{display:grid;grid-template-columns:repeat(4,1fr);position:relative}.steps::before{content:"";position:absolute;left:12.5%;right:12.5%;top:39px;height:1px;background:rgba(185,232,121,.28)}
+    .step{position:relative;z-index:2;text-align:center;padding:0 18px}.step-number{width:78px;height:78px;margin:0 auto 24px;display:grid;place-items:center;border:7px solid var(--forest);border-radius:50%;background:var(--lime);color:var(--forest);font-family:"Manrope";font-size:20px;font-weight:800;box-shadow:0 0 0 1px rgba(185,232,121,.24)}
+    .step h3{margin-bottom:8px;font-size:19px}.step p{color:#BDD1C8;font-size:13px;line-height:1.65}
+    .story-grid{display:grid;grid-template-columns:1.08fr .92fr;gap:70px;align-items:center}.story-photo{min-height:560px;position:relative;overflow:hidden;border-radius:24px;background:url("./rjr-oleo-operacao-fotorealista.png") center/cover;box-shadow:var(--shadow)}
+    .story-photo::after{content:"";position:absolute;inset:0;background:linear-gradient(0deg,rgba(9,48,34,.56),transparent 60%)}
+    .story-badge{position:absolute;z-index:2;left:24px;bottom:24px;width:150px;height:150px;display:grid;place-items:center;border:1px solid rgba(255,255,255,.28);border-radius:50%;background:rgba(16,59,43,.84);color:white;text-align:center;backdrop-filter:blur(8px)}
+    .story-badge strong{display:block;color:var(--lime);font-family:"Manrope";font-size:34px}.story-badge span{font-size:11px;text-transform:uppercase;letter-spacing:.08em}
+    .story-copy h2{margin:16px 0 20px;font-size:clamp(40px,5vw,60px);line-height:1.02;letter-spacing:-.055em}.story-copy>p{color:var(--muted);line-height:1.75}.feature-list{display:grid;gap:10px;margin-top:28px}.feature{display:grid;grid-template-columns:42px 1fr;gap:12px;align-items:center;padding:14px;border:1px solid var(--line);border-radius:14px}.feature-icon{width:42px;height:42px;display:grid;place-items:center;border-radius:12px;background:var(--cream);color:var(--green)}.feature strong{display:block;font-size:14px}.feature span{color:var(--muted);font-size:12px}
+    .results{background:var(--forest);color:white}.results-grid{display:grid;grid-template-columns:1fr repeat(3,1fr);gap:1px;border:1px solid rgba(255,255,255,.12);border-radius:20px;overflow:hidden}
+    .result-lead,.result-card{min-height:220px;padding:28px}.result-lead{display:flex;flex-direction:column;justify-content:flex-end;background:var(--green)}.result-lead h2{margin:12px 0 0;font-size:38px;line-height:1.04}.result-card{display:flex;flex-direction:column;justify-content:center;border-left:1px solid rgba(255,255,255,.12);background:rgba(255,255,255,.04)}.result-card strong{color:var(--lime);font-family:"Manrope";font-size:42px;line-height:1;letter-spacing:-.05em}.result-card span{margin-top:10px;color:#C9DAD2;font-size:12px}
+    .result-note{text-align:right;margin:12px 0 0;color:#9EB6AA;font-size:11px}
+    .region-grid{display:grid;grid-template-columns:1fr 1fr;gap:70px;align-items:center}.map-panel{min-height:540px;display:grid;place-items:center;position:relative;overflow:hidden;border-radius:24px;background:linear-gradient(145deg,#EDF5F0,#D7E8DD)}
+    .map-panel img{width:82%;max-height:480px;filter:drop-shadow(0 18px 30px rgba(16,59,43,.10))}
+    #interactive-map{position:relative;width:82%;max-width:520px;filter:drop-shadow(0 18px 30px rgba(16,59,43,.10))}
+    #interactive-map svg{width:100%;height:auto}
+    #interactive-map polygon{transition:fill .25s ease,transform .25s ease,filter .25s ease;transform-box:fill-box;transform-origin:center;cursor:pointer}
+    #interactive-map g#region-state-pa polygon,#interactive-map g#pa polygon{fill:#B9E879}
+    #interactive-map g#region-state-to polygon,#interactive-map g#to polygon{fill:#B9E879}
+    #interactive-map g#region-state-ma polygon,#interactive-map g#ma polygon{fill:#B9E879}
+    #interactive-map g.region-state polygon{filter:drop-shadow(0 5px 8px rgba(16,59,43,.12))}
+    #interactive-map g.region-state:hover polygon{filter:brightness(1.12) drop-shadow(0 10px 13px rgba(16,59,43,.22));transform:scale(1.025)}
+    #interactive-map g:not(.region-state) polygon{fill:#DCE8E2}
+    .map-tooltip{position:absolute;z-index:8;min-width:190px;padding:14px 16px;border:1px solid rgba(16,59,43,.12);border-radius:14px;background:rgba(255,255,255,.96);color:var(--ink);box-shadow:0 16px 38px rgba(16,59,43,.16);pointer-events:none;opacity:0;transform:translate(-50%,calc(-100% - 14px)) scale(.96);transition:opacity .18s ease,transform .18s ease;backdrop-filter:blur(8px)}
+    .map-tooltip.visible{opacity:1;transform:translate(-50%,calc(-100% - 14px)) scale(1)}
+    .map-tooltip strong{display:block;margin-bottom:7px;font-family:"Manrope",sans-serif;font-size:15px}
+    .map-tooltip span{display:block;color:var(--muted);font-size:12px;line-height:1.55}
+    .region-copy h2{margin:16px 0 25px;font-size:clamp(40px,5vw,58px);line-height:1.02;letter-spacing:-.055em}.state-list{display:grid;gap:10px}.state-row{width:100%;display:grid;grid-template-columns:52px 1fr auto;align-items:center;gap:14px;padding:15px;border:1px solid var(--line);border-radius:14px;background:white;text-align:left;cursor:pointer;transition:.2s}.state-row:hover,.state-row.active{border-color:var(--green);box-shadow:0 10px 28px rgba(16,59,43,.08)}.state-code{width:52px;height:52px;display:grid;place-items:center;border-radius:12px;background:var(--forest);color:var(--lime);font-family:"Manrope";font-weight:800}.state-row strong{display:block}.state-row span{color:var(--muted);font-size:12px}.state-row b{color:var(--green);font-family:"Manrope"}
+    .contact-card-inline{margin-top:18px;padding:20px;border-radius:16px;background:var(--cream)}.contact-card-inline small{display:block;color:var(--green);font-weight:800;text-transform:uppercase;letter-spacing:.08em}.contact-card-inline a{display:inline-block;margin-top:7px;font-family:"Manrope";font-size:20px;font-weight:800;color:var(--forest)}
+    .testimonials{background:var(--cream)}.testimonial-track{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}.testimonial{min-height:260px;padding:28px;border:1px solid var(--line);border-radius:18px;background:white}.testimonial-mark{color:var(--lime);font-family:Georgia;font-size:54px;line-height:.5}.testimonial p{min-height:125px;margin:20px 0;color:var(--muted);line-height:1.65}.testimonial strong{display:block}.testimonial span{color:var(--muted);font-size:12px}.placeholder{border-style:dashed;background:rgba(255,255,255,.55)}
+    .carousel-controls{display:flex;justify-content:center;gap:8px;margin-top:20px}.carousel-dot{width:9px;height:9px;padding:0;border:0;border-radius:50%;background:#BDD0C4}.carousel-dot.active{width:26px;border-radius:9px;background:var(--green)}
+    .faq-grid{display:grid;grid-template-columns:.75fr 1.25fr;gap:70px}.faq-copy h2{margin:16px 0;font-size:52px;line-height:1.02;letter-spacing:-.05em}.faq-list{border-top:1px solid var(--line)}.faq-item{border-bottom:1px solid var(--line)}.faq-item summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;align-items:center;padding:20px 0;font-family:"Manrope";font-weight:800}.faq-item summary::-webkit-details-marker{display:none}.faq-item summary::after{content:"+";color:var(--green);font-size:24px}.faq-item[open] summary::after{content:"−"}.faq-item p{margin:0;padding:0 30px 20px 0;color:var(--muted);line-height:1.7}
+    .final-cta{min-height:500px;display:flex;align-items:center;position:relative;overflow:hidden;color:white;background:linear-gradient(90deg,rgba(9,48,34,.96),rgba(9,48,34,.38)),url("./assets-v3/laboratorio-destino.jpg") center/cover}.final-cta::after{content:"";position:absolute;width:430px;height:430px;right:-150px;top:-250px;border:1px solid rgba(217,244,174,.20);border-radius:50%;box-shadow:0 0 0 55px rgba(217,244,174,.025)}
+    .final-content{position:relative;z-index:2}.final-content h2{max-width:800px;margin:16px 0 24px;font-size:clamp(44px,6vw,74px);line-height:.98;letter-spacing:-.06em}.final-content p{max-width:620px;color:#D4E4DD}.final-actions{display:flex;gap:12px;margin-top:28px}
+    .footer{padding:42px 0 22px;background:#09281F;color:#BED0C7}.footer-grid{display:grid;grid-template-columns:1.4fr repeat(3,1fr);gap:30px}.footer-brand img{width:125px;height:58px;object-fit:contain}.footer-slogan{max-width:300px;margin-top:14px;font-size:12px;line-height:1.7}.footer-col strong{display:block;margin-bottom:13px;color:white;font-size:12px}.footer-col a,.footer-col span{display:block;margin:8px 0;font-size:12px}.footer-bottom{margin-top:28px;padding-top:18px;border-top:1px solid rgba(255,255,255,.12);display:flex;justify-content:space-between;gap:20px;font-size:11px;color:#91A99F}
+    .floating-whatsapp{position:fixed;z-index:50;right:22px;bottom:22px;width:58px;height:58px;display:grid;place-items:center;border:3px solid white;border-radius:50%;background:#25BD69;color:white;font-size:11px;font-weight:900;box-shadow:0 12px 35px rgba(0,0,0,.22)}
+    .reveal{opacity:0;transform:translateY(28px);transition:opacity .75s ease,transform .75s ease}.reveal.visible{opacity:1;transform:none}.audience:nth-child(2),.audience:nth-child(5){transition-delay:.08s}.audience:nth-child(3),.audience:nth-child(6){transition-delay:.16s}
+    @media(max-width:980px){.nav-links>a:not(.btn){display:none}.audiences{grid-template-columns:repeat(2,1fr)}.steps{grid-template-columns:repeat(2,1fr);row-gap:40px}.steps::before{display:none}.story-grid,.region-grid,.faq-grid{grid-template-columns:1fr}.results-grid{grid-template-columns:repeat(2,1fr)}.result-card:nth-child(3){border-left:0}.result-card{min-height:170px}.testimonial-track{grid-template-columns:repeat(2,1fr)}.testimonial:last-child{display:none}.footer-grid{grid-template-columns:1fr 1fr}}
+    @media(max-width:720px){
+      .wrap{width:min(100% - 32px,1180px)}.header,.nav{height:72px}.brand img{width:118px;height:54px}.menu-toggle{display:grid;place-items:center;width:44px;height:44px;border:1px solid rgba(255,255,255,.28);border-radius:10px;background:transparent;color:white;font-size:22px}
+      .nav-links{display:none;position:absolute;top:71px;left:16px;right:16px;align-items:stretch;flex-direction:column;gap:0;padding:12px;border-radius:14px;background:white;color:var(--ink);box-shadow:var(--shadow)}.nav-links.open{display:flex}.nav-links>a:not(.btn){display:block;padding:13px}.nav-links .btn{margin-top:8px}
+      .hero{min-height:680px}      .hero-bg{background:linear-gradient(90deg,rgba(9,48,34,.96),rgba(9,48,34,.62)),url("./assets-v3/natureza-rio-brasil.jpg") center/cover}.hero-content{padding:120px 0 70px}.hero h1{font-size:48px}.hero-lead{font-size:16px}.hero-actions,.final-actions{display:grid}.hero-actions .btn,.final-actions .btn{width:100%}.floating-circle{display:none}
+      .diff-grid{grid-template-columns:1fr 1fr}.diff{min-height:112px;padding:14px;border-bottom:1px solid var(--line)}.diff:nth-child(2){border-right:0}.diff-icon{width:42px;height:42px;flex-basis:42px}.section{padding:72px 0}.section-head{display:block}.section-head h2{font-size:39px}.section-head p{margin-top:18px}.audiences{grid-template-columns:1fr}.audience{min-height:320px}.audience:nth-child(2),.audience:nth-child(5){margin-top:0}
+      .steps{grid-template-columns:1fr}.step{padding:12px 10px}.step-number{margin-bottom:16px}.story-grid,.region-grid,.faq-grid{grid-template-columns:1fr}.story-photo{min-height:390px}.story-copy h2,.region-copy h2,.faq-copy h2{font-size:39px}.story-badge{width:120px;height:120px}.feature-list{margin-top:22px}
+      .results-grid{grid-template-columns:1fr}.result-lead,.result-card{min-height:150px;border-left:0;border-bottom:1px solid rgba(255,255,255,.12);padding:22px}.result-card strong{font-size:36px}.result-note{text-align:left}.map-panel{min-height:400px}.state-row{grid-template-columns:48px 1fr}.state-row b{grid-column:2}.testimonial-track{grid-template-columns:1fr}.testimonial:not(:first-child){display:none}.final-cta{min-height:430px}.final-content h2{font-size:43px}.footer-grid{grid-template-columns:1fr}.footer-bottom{flex-direction:column}.floating-whatsapp{width:54px;height:54px;right:16px;bottom:16px}
+    }
+    @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{animation-duration:.01ms!important;animation-iteration-count:1!important;transition-duration:.01ms!important}.reveal{opacity:1;transform:none}}
+  </style>
+</head>
+<body>
+  <header class="header">
+    <nav class="wrap nav" aria-label="Navegação principal">
+      <a class="brand" href="#" aria-label="RJR Óleo"><img src="../public/rjr-oleo-logo.png" alt="RJR Óleo"></a>
+      <button class="menu-toggle" aria-label="Abrir menu" aria-expanded="false">☰</button>
+      <div class="nav-links">
+        <a href="#sobre">A RJR</a><a href="#solucoes">Soluções</a><a href="#como-funciona">Como funciona</a><a href="#resultados">Resultados</a><a href="#onde-estamos">Onde estamos</a>
+        <a class="btn btn-primary" href="#contato">Solicitar coleta</a>
+      </div>
+    </nav>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="hero-bg"></div>
+      <div class="wrap hero-content">
+        <div class="hero-copy reveal">
+          <div class="eyebrow light">Coleta responsável desde 2019</div>
+          <h1>O futuro não aceita desperdício. <span>Seu óleo usado tem um novo caminho.</span></h1>
+          <p class="hero-lead">A RJR Óleo conecta pessoas e empresas a uma coleta responsável e à destinação adequada do óleo de cozinha usado.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#contato">Solicitar uma coleta <span>→</span></a>
+            <a class="btn btn-outline" href="#como-funciona">Conhecer como funciona</a>
+          </div>
+          <div class="hero-meta"><span class="meta-dot"></span><strong>Atuação no Tocantins, Pará e Maranhão</strong></div>
+        </div>
+      </div>
+      <div class="floating-circle">Coleta<br>Registro<br>Destinação</div>
+    </section>
+
+    <section class="differentials" aria-label="Diferenciais">
+      <div class="wrap diff-grid">
+        <article class="diff reveal"><div class="diff-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M3 7h11v11H3zM14 11h4l3 3v4h-7z"/><circle cx="7.5" cy="19" r="2"/><circle cx="17.5" cy="19" r="2"/></svg></div><div><strong>Coleta programada</strong><span>De acordo com sua rotina</span></div></article>
+        <article class="diff reveal"><div class="diff-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21s7-4.4 7-11a7 7 0 1 0-14 0c0 6.6 7 11 7 11Z"/><circle cx="12" cy="10" r="2.5"/></svg></div><div><strong>Atendimento regional</strong><span>PA · TO · MA</span></div></article>
+        <article class="diff reveal"><div class="diff-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M6 3h9l4 4v14H6z"/><path d="M14 3v5h5M9 13h7M9 17h7"/></svg></div><div><strong>Registro das coletas</strong><span>Organização e acompanhamento</span></div></article>
+        <article class="diff reveal"><div class="diff-icon"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8"><path d="M12 21V10M12 10c-4 0-7-2.5-7-7 4.5 0 7 2.5 7 7ZM12 14c4 0 7-2.5 7-7-4.5 0-7 2.5-7 7Z"/></svg></div><div><strong>Compromisso ambiental</strong><span>Descarte mais responsável</span></div></article>
+      </div>
+    </section>
+
+    <section class="section soft" id="solucoes">
+      <div class="wrap">
+        <div class="section-head reveal"><div><div class="eyebrow">Soluções</div><h2>Todo mundo pode fazer parte dessa mudança.</h2></div><p>Atendimento adaptado ao volume gerado, à frequência necessária e à realidade de cada parceiro.</p></div>
+        <div class="audiences">
+          <article class="audience reveal"><img src="https://images.unsplash.com/photo-1517248135467-4c7edcad34c4?auto=format&fit=crop&w=900&q=86" loading="lazy" alt="Restaurante"><div class="audience-copy"><small>01</small><h3>Restaurantes</h3><p>Coleta alinhada ao fluxo da cozinha e ao volume produzido.</p></div></article>
+          <article class="audience reveal"><img src="https://images.unsplash.com/photo-1566073771259-6a8506099945?auto=format&fit=crop&w=900&q=86" loading="lazy" alt="Hotel e bar"><div class="audience-copy"><small>02</small><h3>Bares e hotéis</h3><p>Atendimento organizado para cozinhas comerciais e pontos de consumo.</p></div></article>
+          <article class="audience reveal"><img src="https://images.unsplash.com/photo-1497366754035-f200968a6e72?auto=format&fit=crop&w=900&q=86" loading="lazy" alt="Empresa"><div class="audience-copy"><small>03</small><h3>Empresas</h3><p>Uma rotina prática para armazenar e retirar o óleo usado.</p></div></article>
+          <article class="audience reveal"><img src="https://images.unsplash.com/photo-1545324418-cc1a3fa10c00?auto=format&fit=crop&w=900&q=86" loading="lazy" alt="Condomínio"><div class="audience-copy"><small>04</small><h3>Condomínios</h3><p>Ponto coletivo orientado para os moradores participarem.</p></div></article>
+          <article class="audience reveal"><img src="https://images.unsplash.com/photo-1560184897-ae75f418493e?auto=format&fit=crop&w=900&q=86" loading="lazy" alt="Residência"><div class="audience-copy"><small>05</small><h3>Residências</h3><p>Armazenamento seguro em recipiente plástico e atendimento pela RJR.</p></div></article>
+          <article class="audience reveal"><img src="https://images.unsplash.com/photo-1529107386315-e1a2ed48a620?auto=format&fit=crop&w=900&q=86" loading="lazy" alt="Órgão público"><div class="audience-copy"><small>06</small><h3>Órgãos públicos</h3><p>Planejamento de coleta e documentação da operação realizada.</p></div></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section dark" id="como-funciona">
+      <div class="wrap">
+        <div class="section-head reveal"><div><div class="eyebrow">Como funciona</div><h2>Da sua cozinha para um novo destino.</h2></div><p>Um processo simples, organizado e adaptado à sua região.</p></div>
+        <div class="steps">
+          <article class="step reveal"><div class="step-number">01</div><h3>Entre em contato</h3><p>Informe sua localização e o volume aproximado de óleo disponível.</p></article>
+          <article class="step reveal"><div class="step-number">02</div><h3>Combine a coleta</h3><p>Nossa equipe orienta sobre armazenamento e atendimento na sua região.</p></article>
+          <article class="step reveal"><div class="step-number">03</div><h3>Receba a equipe</h3><p>A coleta é realizada conforme o agendamento e a rota operacional.</p></article>
+          <article class="step reveal"><div class="step-number">04</div><h3>Destino responsável</h3><p>O óleo segue para o processo de destinação adequado, com documentação correspondente.</p></article>
+        </div>
+      </div>
+    </section>
+
+    <section class="section" id="sobre">
+      <div class="wrap story-grid">
+        <div class="story-photo reveal"><div class="story-badge"><div><strong>2019</strong><span>Desde<br>Palmas - TO</span></div></div></div>
+        <div class="story-copy reveal">
+          <div class="eyebrow">Conheça a RJR</div>
+          <h2>Uma atitude consciente pode transformar o caminho de muita coisa.</h2>
+          <p>A RJR Óleo nasceu com o propósito de contribuir para uma cultura permanente de descarte correto do óleo de cozinha usado.</p>
+          <p>Desde 2019, trabalhamos para conectar estabelecimentos, comunidades e parceiros a uma operação de coleta responsável.</p>
+          <div class="feature-list">
+            <article class="feature"><div class="feature-icon">01</div><div><strong>Atendimento regional</strong><span>Presença no Tocantins, Pará e Maranhão.</span></div></article>
+            <article class="feature"><div class="feature-icon">02</div><div><strong>Organização das coletas</strong><span>Planejamento conforme volume e localidade.</span></div></article>
+            <article class="feature"><div class="feature-icon">03</div><div><strong>Registro e acompanhamento</strong><span>Histórico digital das operações realizadas.</span></div></article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section results" id="resultados">
+      <div class="wrap">
+        <div class="section-head reveal"><div><div class="eyebrow light">Resultados e impacto</div><h2>Resultados que mostram o movimento.</h2></div><p>O trabalho realizado em 2026.</p></div>
+        <div class="results-grid reveal">
+          <div class="result-lead"><div class="eyebrow light">Operação 2026</div><h2>Dados que mostram a presença da RJR.</h2></div>
+          <div class="result-card"><strong data-count="53693.10" data-decimals="2">0</strong><span>kg de óleo coletados</span></div>
+          <div class="result-card"><strong data-count="463" data-decimals="0">0</strong><span>coletas realizadas</span></div>
+          <div class="result-card"><strong data-count="3" data-decimals="0">0</strong><span>estados atendidos</span></div>
+        </div>
+        <p class="result-note">Dados operacionais informados pela RJR Óleo. Atualização até 08/12/2026.</p>
+      </div>
+    </section>
+
+    <section class="section" id="onde-estamos">
+      <div class="wrap region-grid">
+        <div class="map-panel reveal">
+          <div id="interactive-map" role="img" aria-label="Mapa interativo do Brasil com Tocantins, Pará e Maranhão">
+            <img src="./assets-v3/mapa-brasil-estados.svg" alt="Mapa do Brasil destacando os estados atendidos pela RJR Óleo" style="width:82%;max-height:480px">
+            <div class="map-tooltip" id="map-tooltip"></div>
+          </div>
+        </div>
+        <div class="region-copy reveal">
+          <div class="eyebrow">Onde estamos</div>
+          <h2>Perto de você. Em mais lugares.</h2>
+          <div class="state-list">
+            <button class="state-row active" data-state="PA" data-phone="5594991158989" data-label="Pará" data-number="(94) 99115-8989"><span class="state-code">PA</span><span><strong>Pará</strong><span>Atendimento regional</span></span><b>WhatsApp</b></button>
+            <button class="state-row" data-state="TO" data-phone="5563992378989" data-label="Tocantins" data-number="(63) 99237-8989"><span class="state-code">TO</span><span><strong>Tocantins</strong><span>Atendimento regional</span></span><b>WhatsApp</b></button>
+            <button class="state-row" data-state="MA" data-phone="5599991618989" data-label="Maranhão" data-number="(99) 99161-8989"><span class="state-code">MA</span><span><strong>Maranhão</strong><span>Atendimento regional</span></span><b>WhatsApp</b></button>
+          </div>
+          <div class="contact-card-inline" id="region-contact"><small>Pará</small><a href="https://wa.me/5594991158989">(94) 99115-8989</a></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="section testimonials">
+      <div class="wrap">
+        <div class="section-head reveal"><div><div class="eyebrow">Depoimentos e parceiros</div><h2>Uma rede construída com confiança.</h2></div><p>Espaços preparados para receber relatos reais autorizados pelos clientes e parceiros.</p></div>
+        <div class="testimonial-track reveal" id="testimonial-track">
+          <article class="testimonial placeholder"><div class="testimonial-mark">“</div><p>Área reservada para o depoimento real de um cliente parceiro da RJR Óleo.</p><strong>Nome do cliente</strong><span>Empresa · Cidade</span></article>
+          <article class="testimonial placeholder"><div class="testimonial-mark">“</div><p>Espaço demonstrativo para destacar a experiência de coleta e atendimento.</p><strong>Nome do parceiro</strong><span>Segmento · Região</span></article>
+          <article class="testimonial placeholder"><div class="testimonial-mark">“</div><p>Depoimento autorizado poderá ser apresentado com avaliação e contexto real.</p><strong>Nome do depoimento</strong><span>Cliente · Estado</span></article>
+        </div>
+        <div class="carousel-controls" aria-label="Seleção do depoimento"><button class="carousel-dot active" aria-label="Depoimento 1"></button><button class="carousel-dot" aria-label="Depoimento 2"></button><button class="carousel-dot" aria-label="Depoimento 3"></button></div>
+      </div>
+    </section>
+
+    <section class="section" id="faq">
+      <div class="wrap faq-grid">
+        <div class="faq-copy reveal"><div class="eyebrow">Perguntas frequentes</div><h2>Tem dúvidas sobre a coleta?</h2></div>
+        <div class="faq-list reveal">
+          <details class="faq-item"><summary>Como faço para solicitar uma coleta?</summary><p>Entre em contato pelo WhatsApp regional, informe sua cidade, o tipo de estabelecimento e o volume aproximado de óleo disponível. Nossa equipe verificará a melhor forma de atendimento.</p></details>
+          <details class="faq-item"><summary>Quais tipos de óleo são coletados?</summary><p>Atendemos óleo de cozinha usado de origem animal e vegetal. Outros tipos de resíduos devem ser consultados previamente com a equipe.</p></details>
+          <details class="faq-item"><summary>Como devo armazenar o óleo?</summary><p>Armazene o óleo frio em recipiente plástico adequado, fechado e protegido contra vazamentos. Evite misturá-lo com água, produtos químicos ou outros resíduos.</p></details>
+          <details class="faq-item"><summary>A RJR atende minha cidade?</summary><p>A RJR possui atuação no Tocantins, Pará e Maranhão. Informe o município e o volume aproximado para confirmar a disponibilidade de atendimento.</p></details>
+          <details class="faq-item"><summary>Recebo algum comprovante da coleta?</summary><p>As coletas são registradas e podem contar com recibo da operação. A documentação correspondente é disponibilizada conforme o fluxo aplicável à coleta.</p></details>
+        </div>
+      </div>
+    </section>
+
+    <section class="final-cta" id="contato">
+      <div class="wrap final-content reveal">
+        <div class="eyebrow light">Vamos fazer juntos</div>
+        <h2>Seu óleo usado tem um novo caminho.</h2>
+        <p>Fale com a RJR Óleo e descubra como participar de uma coleta responsável na sua região.</p>
+        <div class="final-actions"><a class="btn btn-primary" href="https://wa.me/5563992378989" target="_blank" rel="noopener">Solicitar coleta pelo WhatsApp</a><a class="btn btn-outline" href="mailto:rjroleo2019@gmail.com">Enviar e-mail</a></div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="footer">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div class="footer-brand"><img src="../public/rjr-oleo-logo.png" alt="RJR Óleo"><p class="footer-slogan">Coleta responsável. Destinação comprovada.</p></div>
+        <div class="footer-col"><strong>Institucional</strong><a href="#sobre">A RJR</a><a href="#solucoes">Soluções</a><a href="#como-funciona">Como funciona</a><a href="#onde-estamos">Onde estamos</a></div>
+        <div class="footer-col"><strong>Atendimento regional</strong><span><a href="https://wa.me/5594991158989">(94) 99115-8989 — Pará</a></span><span><a href="https://wa.me/5563992378989">(63) 99237-8989 — Tocantins</a></span><span><a href="https://wa.me/5599991618989">(99) 99161-8989 — Maranhão</a></span></div>
+        <div class="footer-col"><strong>Contato</strong><a href="mailto:rjroleo2019@gmail.com">rjroleo2019@gmail.com</a><a href="tel:+5563992420632">Palmas: (63) 99242-0632</a><a href="https://wa.me/5563992226353">(63) 99222-6353 — Financeiro</a></div>
+      </div>
+      <div class="footer-bottom"><span>© <span id="year"></span> RJR Óleo. Todos os direitos reservados.</span><span>Instagram: @rjroleo · Facebook: RJR Óleo</span></div>
+    </div>
+  </footer>
+  <a class="floating-whatsapp" href="https://wa.me/5563992378989" target="_blank" rel="noopener" aria-label="Solicitar coleta pelo WhatsApp">Whats</a>
+
+  <script>
+    document.getElementById("year").textContent=new Date().getFullYear();
+    const menu=document.querySelector(".menu-toggle"),links=document.querySelector(".nav-links");
+    menu.addEventListener("click",()=>{const open=links.classList.toggle("open");menu.setAttribute("aria-expanded",open?"true":"false");document.body.classList.toggle("menu-open",open)});
+    links.querySelectorAll("a").forEach(link=>link.addEventListener("click",()=>{links.classList.remove("open");document.body.classList.remove("menu-open");menu.setAttribute("aria-expanded","false")}));
+    const revealObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add("visible");revealObserver.unobserve(entry.target)}}),{threshold:.12});
+    document.querySelectorAll(".reveal").forEach(el=>revealObserver.observe(el));
+    const countObserver=new IntersectionObserver(entries=>entries.forEach(entry=>{
+      if(!entry.isIntersecting)return;const el=entry.target,target=Number(el.dataset.count),decimals=Number(el.dataset.decimals),duration=1300,start=performance.now();
+      function tick(now){const progress=Math.min((now-start)/duration,1),ease=1-Math.pow(1-progress,3),value=target*ease;el.textContent=decimals?value.toLocaleString("pt-BR",{minimumFractionDigits:decimals,maximumFractionDigits:decimals}):Math.round(value).toLocaleString("pt-BR");if(progress<1)requestAnimationFrame(tick)}
+      requestAnimationFrame(tick);countObserver.unobserve(el);
+    }),{threshold:.5});
+    document.querySelectorAll("[data-count]").forEach(el=>countObserver.observe(el));
+    const regionContact=document.getElementById("region-contact");
+    const map=document.getElementById("interactive-map");
+    const mapData={
+      pa:{name:"Pará",coletas:"77 coletas",massa:"9.386,40 kg"},
+      to:{name:"Tocantins",coletas:"381 coletas",massa:"43.199,85 kg"},
+      ma:{name:"Maranhão",coletas:"5 coletas",massa:"1.106,85 kg"}
+    };
+    function showMapTooltip(state,polygon){
+      const tooltip=document.getElementById("map-tooltip");
+      if(!tooltip)return;
+      const data=mapData[state];if(!data)return;
+      tooltip.innerHTML="<strong>"+data.name+"</strong><span>"+data.coletas+"</span><span>"+data.massa+" coletados</span>";
+      const mapRect=map.getBoundingClientRect(),shapeRect=polygon.getBoundingClientRect();
+      tooltip.style.left=(shapeRect.left+shapeRect.width/2-mapRect.left)+"px";
+      tooltip.style.top=(shapeRect.top-mapRect.top)+"px";
+      tooltip.classList.add("visible");
+    }
+    function hideMapTooltip(){document.getElementById("map-tooltip")?.classList.remove("visible")}
+    fetch("./assets-v3/mapa-brasil-estados.svg").then(response=>response.text()).then(svgText=>{
+      map.innerHTML=svgText;
+      map.insertAdjacentHTML("beforeend",' <div class="map-tooltip" id="map-tooltip"></div>');
+      const svg=map.querySelector("svg");
+      if(svg){svg.setAttribute("role","img");svg.setAttribute("aria-label","Estados atendidos pela RJR Óleo");}
+      ["pa","to","ma"].forEach(state=>{
+        const group=svg?.querySelector("#"+state);
+        if(!group)return;
+        group.classList.add("region-state");
+        group.setAttribute("tabindex","0");
+        group.setAttribute("role","button");
+        group.setAttribute("aria-label",{pa:"Pará",to:"Tocantins",ma:"Maranhão"}[state]);
+        group.addEventListener("click",()=>selectRegion(state));
+        group.addEventListener("mouseenter",event=>showMapTooltip(state,event.currentTarget.querySelector("polygon")));
+        group.addEventListener("mousemove",event=>showMapTooltip(state,event.currentTarget.querySelector("polygon")));
+        group.addEventListener("mouseleave",hideMapTooltip);
+        group.addEventListener("keydown",event=>{if(event.key==="Enter"||event.key===" "){event.preventDefault();selectRegion(state)}});
+      });
+      selectRegion("pa");
+    }).catch(()=>{
+      if(!map.querySelector("img")){
+        map.innerHTML='<img src="./assets-v3/mapa-brasil-estados.svg" alt="Mapa do Brasil destacando os estados atendidos pela RJR Óleo" style="width:82%;max-height:480px"><div class="map-tooltip" id="map-tooltip"></div>';
+      }
+    });
+    function selectRegion(state){
+      document.querySelectorAll(".state-row").forEach(row=>row.classList.toggle("active",row.dataset.state.toLowerCase()==state));
+      document.querySelectorAll("#interactive-map g").forEach(group=>group.classList.toggle("active-region",group.id==state));
+      const row=document.querySelector('.state-row[data-state="'+state.toUpperCase()+'"]');
+      if(row){regionContact.innerHTML='<small>'+row.dataset.label+'</small><a href="https://wa.me/'+row.dataset.phone+'">'+row.dataset.number+'</a>';}
+    }
+    document.querySelectorAll(".state-row").forEach(row=>row.addEventListener("click",()=>{
+      document.querySelectorAll(".state-row").forEach(item=>item.classList.remove("active"));row.classList.add("active");
+      selectRegion(row.dataset.state.toLowerCase());
+    }));
+    const dots=document.querySelectorAll(".carousel-dot");
+    dots.forEach((dot,index)=>dot.addEventListener("click",()=>{dots.forEach(item=>item.classList.remove("active"));dot.classList.add("active");const track=document.getElementById("testimonial-track");track.scrollTo({left:index*track.clientWidth,behavior:"smooth"})}));
+  </script>
+</body>
+</html>
